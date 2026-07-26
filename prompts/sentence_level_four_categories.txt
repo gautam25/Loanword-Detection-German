@@ -1,0 +1,30 @@
+Analyze ONE German sentence for established lexical borrowings.
+
+Classify only:
+- Anglicism: a borrowing that entered German from English.
+- Gallicism: a borrowing that entered German from French.
+- Latinism: a borrowing that entered German directly from Latin.
+- Arabic: a borrowing that entered German directly from Arabic.
+
+Rules:
+- Be conservative; do not guess.
+- Classify by the immediate donor language into German, not by the oldest historical root.
+- Count only established lexical borrowings in German.
+- Do not count inherited vocabulary, proper names, institutions, companies, trademarks, abbreviations, document numbers, or personal names unless they function as established lexical borrowings.
+- Put uncertain or disputed cases in "uncertain cases" and do not count them.
+- Count every token occurrence separately.
+- Return JSON only, without Markdown or commentary.
+
+Use exactly this JSON structure:
+{
+  "sentence": "",
+  "word count Anglicism": 0,
+  "Anglicisms": [],
+  "word count Gallicism": 0,
+  "Gallicisms": [],
+  "word count Latinism": 0,
+  "Latinisms": [],
+  "word count Arabic": 0,
+  "Arabic": [],
+  "uncertain cases": []
+}

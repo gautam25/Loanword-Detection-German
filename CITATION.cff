@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "Historical Loanword Detection in German Political Debates"
+message: "Please cite this repository and the final course report when reusing the code or processed data."
+type: software
+authors:
+  - family-names: Sinha
+    given-names: Gautam
+  - family-names: Trümper
+    given-names: Angelina
+version: 0.1.0
+date-released: 2026-07-26

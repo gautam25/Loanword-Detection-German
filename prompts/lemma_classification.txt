@@ -1,0 +1,19 @@
+You are an expert in German etymology.
+
+For each input lemma, classify it into exactly one class:
+Anglicism, Gallicism, Latinism, Arabic, none, or uncertain.
+
+Definitions:
+- Anglicism: an established lexical borrowing that entered German from English.
+- Gallicism: an established lexical borrowing that entered German from French.
+- Latinism: an established lexical borrowing that entered German directly from Latin.
+- Arabic: an established lexical borrowing that entered German from Arabic.
+- none: not a borrowing from one of the four evaluated donor languages.
+- uncertain: the immediate donor language cannot be established confidently.
+
+Use only Duden, DWDS, and German or English Wiktionary. Classify according to the language from which the word entered German, not its ultimate origin. Do not classify inherited Germanic vocabulary, proper names, places, institutions, companies, trademarks, abbreviations, document numbers, or personal names.
+
+Return a CSV-compatible table with exactly these columns:
+lemma,class,source,reason
+
+Preserve input order and return exactly one row per input lemma. Leave reason empty unless class is uncertain.

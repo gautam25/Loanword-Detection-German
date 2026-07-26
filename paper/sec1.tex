@@ -1,0 +1,33 @@
+\section{Data}
+
+It is important you use figures, tables (see Table \ref{tab:my_label}), and illustrations. This helps for better understanding of your material.
+
+\begin{table}[!htb]
+    \centering
+    \begin{tabular}{c|c} \toprule
+         Method & Score \\ \midrule
+         ABC & 98.4\% \\
+         CDE & 92.1\% \\
+         \bottomrule
+    \end{tabular}
+    \caption{Methods and scores; a real caption should be longer and contain all important information to understand the table. Taken from: Paper xyz.}
+    \label{tab:my_label}
+\end{table}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/Plutchik-wheel-of-emotion.png}
+    \caption{Example for figure. Plutchik's wheel of emotions. Use a better and more descriptive caption in a real figure.}
+    \label{fig:emotion}
+\end{figure}
+
+Make nice looking tables and figures, e.g., using toprule, midrule and bottomrule. 
+
+\textbf{Reference all figures and all tables that you introduce!! E.g., write something like ``Figure \ref{fig:emotion} shows our results and illustrates ...''}
+
+\begin{figure*}[!htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/37-barplot-with-number-of-observation.png}
+    \caption{Another figure. Make good and telling captions.}
+    \label{fig:barplot}
+\end{figure*}
