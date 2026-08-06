@@ -11,6 +11,7 @@ import pandas as pd
 from pandas.testing import assert_frame_equal
 
 from loanword_detection.benchmark import extract_manual_scores, evaluate_manual_scores
+from loanword_detection.paper_results import extract_reported_harmonic_mean
 from loanword_detection.report_validation import validate_report_workbook
 from loanword_detection.source_workbooks import (
     build_figure4_table,
@@ -29,6 +30,7 @@ CORRECTED_WORKBOOK = ROOT / "data/source/spelling_corrected_modernized_sentences
 NORMALIZED = ROOT / "data/processed/normalized_trends.csv"
 REQUIRED = [
     ".github/workflows/tests.yml",
+    ".gitattributes",
     ".gitignore",
     "README.md",
     "pyproject.toml",
@@ -44,7 +46,9 @@ REQUIRED = [
     "data/processed/lemma_frequency_trends.csv",
     "data/processed/lemma_classification_issues.csv",
     "data/processed/figure4_relative_change.csv",
+    "data/processed/reported_harmonic_mean.csv",
     "docs/reproducibility.md",
+    "docs/terminology.md",
     "prompts/sentence_level_three_categories.txt",
     "prompts/sentence_level_four_categories.txt",
     "prompts/lemma_classification.txt",
@@ -54,6 +58,11 @@ REQUIRED = [
     "notebooks/04_llm_classification.ipynb",
     "notebooks/05_evaluate_benchmark.ipynb",
     "notebooks/06_create_figures.ipynb",
+    "paper/submitted/main.tex",
+    "paper/submitted/Methods.tex",
+    "paper/submitted/experiments.tex",
+    "paper/submitted/appendix.tex",
+    "paper/submitted/SOURCE_ARCHIVE_SHA256.txt",
 ]
 
 
@@ -105,6 +114,17 @@ def main() -> int:
             if path.exists() and (mismatch := _compare_csv(path, frame, label)):
                 problems.append(mismatch)
 
+    paper_results_source = ROOT / "paper/submitted/experiments.tex"
+    paper_results_csv = ROOT / "data/processed/reported_harmonic_mean.csv"
+    if paper_results_source.exists() and paper_results_csv.exists():
+        reported = extract_reported_harmonic_mean(paper_results_source)
+        if mismatch := _compare_csv(
+            paper_results_csv,
+            reported,
+            "reported Harmonic Mean table",
+        ):
+            problems.append(mismatch)
+
     if LEMMA_WORKBOOK.exists() and NORMALIZED.exists():
         frames = [
             extract_lemma_trends(LEMMA_WORKBOOK, NORMALIZED, alignment_policy=policy)
@@ -125,7 +145,7 @@ def main() -> int:
             (
                 ROOT / "data/processed/figure4_relative_change.csv",
                 build_figure4_table(LEMMA_WORKBOOK, NORMALIZED),
-                "Figure 4 table",
+                "relative-change comparison",
             ),
         )
         for path, frame, label in checks:
@@ -133,12 +153,12 @@ def main() -> int:
                 problems.append(mismatch)
         summary = lemma_workbook_summary(LEMMA_WORKBOOK)
         if summary["unique_lemma_pos_units"] != 20_089:
-            problems.append("Lemma workbook does not contain 20,089 unique lemma-POS units")
+            problems.append("Lemma workbook does not contain 20,089 distinct lemma–POS units")
         warnings.append(
-            "The reported 20,089 lemma-POS keys include one blank-NOUN key "
-            "(20,088 nonblank keys). The source workbook also contains "
+            "The paper's reported 20,089 distinct lemma–POS units include one "
+            "blank-NOUN unit (20,088 nonblank units). The source workbook also contains "
             f"{summary['unusable_or_misaligned_rows']} blank/misaligned rows and "
-            f"{summary['inconsistent_lemma_pos_classes']} lemma-POS units with inconsistent "
+            f"{summary['inconsistent_lemma_pos_classes']} lemma–POS units with inconsistent "
             "classes across decades; see lemma_classification_issues.csv."
         )
 
@@ -163,6 +183,19 @@ def main() -> int:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     if "USERNAME/REPOSITORY" in readme:
         problems.append("README still contains the placeholder repository URL")
+    canonical_method_names = (
+        "GPT-5.5 Classification with Large Batches",
+        "GPT-5.5 Classification with Small Batches",
+        "GPT-5.4 mini Classification with Small Batches",
+        "Lemma-frequency language-model pipeline",
+        "Kaikki dictionary pipeline",
+    )
+    for method_name in canonical_method_names:
+        if method_name not in readme:
+            problems.append(f"README is missing the paper terminology: {method_name}")
+    for noncanonical in ("GPT-5.4-mini", "GPT5.5", "GPT5.4-mini"):
+        if noncanonical in readme:
+            problems.append(f"README uses a non-paper model-name form: {noncanonical}")
 
     manifest_path = ROOT / "data/source_manifest.json"
     if manifest_path.exists():

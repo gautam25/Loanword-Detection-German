@@ -1,0 +1,26 @@
+\section{Related Work}
+
+\paragraph{Borrowing and English influence on German.}
+Borrowed words can become phonologically, morphologically, and semantically integrated into the recipient language over time. This integration can make it difficult to distinguish established borrowings from native vocabulary and to determine the immediate donor language when a word has passed through several languages. \citet{onysko2007} provides a
+detailed account of Anglicisms in German, including their definition, frequency, morphological integration, and lexical productivity. Our study
+extends this line of research by examining parliamentary discourse over more than 150 years and by comparing several automatic
+loanword-detection methods.
+
+\paragraph{Computational loanword detection.}
+Earlier computational approaches commonly identify borrowings by
+comparing word forms in a recipient language with candidate forms in potential donor languages. \citet{nath-etal-2022-generalized} combine information about pronunciation, orthography, and meaning to identify potential borrowings across several language pairs. \citet{miller-list-2023-detecting} compare machine-learning and traditional sequence-comparison approaches for detecting borrowings from
+dominant languages in  multilingual word-lists. These approaches begin with cross-lingual lexical resources, whereas our task starts from German parliamentary sentences and classifies individual token occurrences as Anglicisms, Gallicisms, Latinisms, Arabic-origin borrowings, or non-borrowings.
+
+More recent work has examined loanwords in sentence context and in language-model evaluation. The ConLoan benchmark contains contrastive sentences with loanwords and corresponding target-language alternatives
+across several languages \citep{ahmadi-etal-2025-conloan}.
+\citet{sousa-silva-ahmadi-2026} investigate whether language models can distinguish loanwords from native vocabulary when explicitly prompted to do so. Their findings motivate our use of a manually annotated benchmark
+and qualitative error analysis rather than treating language-model predictions as etymological ground truth.
+
+
+
+\paragraph{Method sensitivity in diachronic analysis.}
+\citet{chen-etal-2026-syntax} use German parliamentary data to investigate long-term syntactic change and show that some conclusions depend on the
+selected parser. Our study examines an analogous question at the lexical level: whether the estimated historical development of loanwords depends on the selected detection method. We therefore compare dictionary lookup, sentence-level language-model classification, and a lemma-frequency language-model pipeline.
+    
+
+

@@ -1,0 +1,53 @@
+\section{Discussion}
+
+\subsection{What can be concluded about vocabulary change?}
+\angelina{
+Answering our first research question, the most robust historical result is the increase in Anglicisms. It appears with both methods to a high degree. This result is compatible with established accounts of increasing English influence on German \citep{onysko2007}. However, even here the magnitude remains method-dependent.\\
+For Latinisms and Gallicisms the percentage change was consistently low. This might be due to the fact that there are a high amount of these in the German language in general, which means new loanwords appearing and others not being used anymore make a much smaller impact than they would have on the Anglicisms. Furthermore, many of the Latinisms and Gallicisms might feel inherent to the German language, because they have been present for so long that they are not seen as typical loanwords anymore but rather as inherently German words. Still, a small increase for Latinisms has been shown, while the models indicated different  trajectories for Gallicisms either with a small increase or small decrease. This again showed the importance of the model comparison, as the results of the present analyses varied across different models, which aligns with Chen et al. indicating that conclusions about language change depend on the analysis tool.  \citet{chen-etal-2026-syntax}.  
+
+With this, we arrive at our second research question asking how accurately an exact dictionary lookup and different language model methods identify loanwords. While the GPT-5.5 with small batches showed to be the best model just considering the exact matches, after accounting for false positives, the GPT-5.5 with  large batches, GPT-5.5 with small batches and the lemma-frequency language-model pipeline performed similarly, while the Kaikki dictionary pipeline, which performed an exact dictionary lookup as well as the GPT-5.4 mini classification with small batches performed considerably worse. Still, the GPT-5.5 with small batches can be assumed to be the best method overall, as many of the false positive classifications have been found to be classified  as loanwords in other dictionaries apart from the Duden, for example Wiktionary or DWDS, as some explorative research afterwards showed. This indicates that many of the false positives for this method are true loanwords which the other models might have missed in their detection and thus the model is assumed to be the best-performing one.
+}
+
+
+\subsection{Practical implications}
+\angelina{
+A hybrid pipeline appears most promising. Using a large and strong model like GPT-5.5 has consistently shown to perform better. As the GPT-5.5 with small batches is assumed to perform the best, the question arises on how to implement this method, as adding only one sentence to each prompt is a high manual effort and also very  time-consuming. Even if an API-pipeline would be implemented using GPT-5.5 with each prompt only having one sentence high costs would accumulate due to repeating the prompt every time. For practical reasons, the lemma-frequency language-model pipeline is likely to be the best option as it decreases computational costs to a minimum and leads to large texts being searched through for lexical borrowing considerably quickly as it can replace repeated token requests with one decision per distinct lexical item and transparent frequency propagation. Still, further research should be done concerning the importance of context in regards to lexical borrowings as this method rids the words of any context which could lead to biased results for some words.
+}
+\subsection{Limitations}
+\label{sec:limitations}
+\gautam{
+The human benchmark is small, containing four sentences per decade and
+147 English-, French-, or Latin-derived loanword occurrences, including
+only eight Anglicisms. The single Arabic-origin item was excluded from
+the comparative metrics. The annotations were produced by one annotator
+and were not independently double-coded. Moreover, immediate donor
+language can be disputed, particularly for compounds and words borrowed
+through an intermediate language. Because the benchmark relied primarily
+on Duden, its labels may also reflect the coverage and etymological
+decisions of a single lexical resource.
+
+The comparison between language-model methods is not fully controlled.
+Model identity, prompt wording, batch size, access to online sources, and
+manual versus API execution differ across methods. Some prompts were also
+refined during the project, so differences in performance cannot be
+attributed to batch size or model identity alone. In addition, the
+benchmark stores summary outcomes rather than a complete token-level
+alignment, limiting detailed analysis of individual false positives,
+category errors, and disagreements.
+
+The automatic pipelines introduce further sources of error. The
+lemma-frequency pipeline retains only nouns, lexical verbs, and adjectives
+and removes named entities. Historical spelling variation, OCR errors,
+part-of-speech tagging errors, and lemmatisation mistakes may therefore
+cause borrowings to be omitted or misclassified. Removing sentence
+context can also produce errors for homonyms and polysemous words.
+Furthermore, some repeated words received different donor-language labels
+across outputs, indicating that model classifications were not always
+consistent. The Kaikki baseline may miss inflected, derived, or compound
+forms. Dictionary coverage and unmatched
+historical spellings further reduce its recall.
+
+Finally, parliamentary debates  may contain a
+particularly high proportion of established French- and Latin-derived
+vocabulary and therefore may not reflect changes in language-wide lexical change.
+}

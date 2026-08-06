@@ -34,7 +34,7 @@ def extract_normalized_trends(workbook_path: str | Path) -> pd.DataFrame:
                 }
             )
 
-    # Exact dictionary table in the supplied workbook.
+    # Kaikki dictionary pipeline table in the supplied workbook.
     for row_number in range(67, 84):
         year = int(sheet.cell(row_number, 1).value)
         tokens = int(sheet.cell(row_number, 2).value)

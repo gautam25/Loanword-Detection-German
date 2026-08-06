@@ -1,0 +1,72 @@
+\section{Introduction}
+\gautam{
+Languages regularly adopt vocabulary from other languages. In modern German, English-derived words have become increasingly visible \citep{onysko2007}; one example is \textit{Controlling}. Many borrowings from French and Latin entered German earlier and are now established parts
+of the vocabulary. Examining how their frequencies change over time can therefore provide evidence of long-term language contact. Such changes may
+reflect political, cultural, and technological developments, although the present study does not test these possible causes directly.
+}
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{p{0.18\textwidth}p{0.72\textwidth}}
+\toprule
+Method & Loanwords identified in the sentence \\
+\midrule
+Human annotation &
+Latinisms: \textit{Reichsjustizamt},
+\textit{Reichsjustizverwaltung} \\
+Kaikki dictionary lookup &
+No loanwords \\
+GPT-5.4 mini, one sentence &
+Gallicism: \textit{Verhandlung};
+Latinisms: \textit{Erklärung}, \textit{Ordnung} \\
+GPT-5.5, one sentence &
+Latinisms: \textit{Reichsjustizamt},
+\textit{Reichsjustizverwaltung},
+\textit{Erklärung}, \textit{Ordnung} \\
+\bottomrule
+\end{tabular}
+\caption{Running example from the 1870s benchmark. The sentence begins
+``\textit{Zu dem äußersten Erstaunen bin ich unterrichtet worden, dass ein
+amtlicher Vertreter des Reichsjustizamts ...}''. Kaikki misses the two annotated compounds, GPT-5.4 mini does not recover either annotated item,
+and GPT-5.5 recovers both but adds two false positives. The sentence is shortened for readability.}
+\label{tab:running-example}
+\end{table*}
+\gautam{
+Parliamentary debates are suitable for diachronic analysis because they cover a long historical period and contain a broad range of political speech. We use decade-labelled parliamentary data distributed with the \textit{syntaxchange} project, which are based on the DeuPARL corpus \citep{walter-etal-2021-deuparl,chen-etal-2026-syntax}. 
+Automatic historical loanword detection is nevertheless challenging. A detector must distinguish established borrowings from native words with
+similar forms, identify the immediate donor language, and account for historical spelling and morphology. It must also avoid classifying a word
+as a direct borrowing merely because the same language appears in its deeper etymology.
+
+The challenge is illustrated by the 1870s sentence in Table~\ref{tab:running-example}. The human annotation identifies
+\textit{Reichsjustizamt} and \textit{Reichsjustizverwaltung} as Latinisms because both compounds contain the Latin-derived component \textit{Justiz}.\footnote{In this study, a complete compound token is counted as containing a borrowing when at least one of its lexical components is borrowed. In \textit{Reichsjustizamt} and
+\textit{Reichsjustizverwaltung}, the borrowed component is
+\textit{Justiz}, while the remaining components are German.}
+The Kaikki lookup, which uses a machine-readable German Wiktionary extract \citep{kaikki-german}, does not return an exact entry for either complete
+compound. GPT-5.4 mini instead identifies \textit{Verhandlung},
+\textit{Erklärung}, and \textit{Ordnung}, none of which matches the human annotation. The single-sentence GPT-5.5 method recovers both annotated compounds but additionally predicts \textit{Erklärung} and \textit{Ordnung}. This example shows that the evaluated methods can fail in different ways before their predictions are aggregated into historical trends.
+
+This paper therefore investigates both vocabulary change and the
+reliability of the methods used to measure it. We address two research questions:
+
+\begin{description}
+\item[RQ1:] How do the detected frequencies of Anglicisms, Gallicisms, Latinisms, and Arabic-origin borrowings change in German parliamentary
+debates from 1860 to 2020?
+
+\item[RQ2:] How accurately do the evaluated dictionary and
+language-model methods identify loanwords compared with human annotation?
+\end{description}
+
+Our work makes three main contributions.
+
+\textbf{1) A diachronic sample and human benchmark.}
+We construct a length-stratified sample covering 17 decades from 1860 to 2020. The sample contains 750 sentences per standard decade and all 444 available sentences from the 1940s. We additionally annotate 68 sentences manually for evaluation.
+
+\textbf{2) An efficient lemma-frequency pipeline.}
+We develop a pipeline that lemmatises content words, classifies each lemma--part-of-speech unit once, and restores its frequency in each decade.
+
+\textbf{3) A comparison of loanword-detection methods.}
+We compare sentence-level GPT methods, Kaikki dictionary lookup, and the lemma-frequency pipeline. Among the fully scored methods, GPT-5.5 with one
+sentence per prompt achieves the highest overall benchmark performance.
+}
+
+

@@ -1,4 +1,4 @@
-"""Exact surface-form lookup against the German Kaikki dictionary dump."""
+"""Implementation of the Kaikki dictionary pipeline."""
 
 from __future__ import annotations
 

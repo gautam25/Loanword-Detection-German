@@ -7,7 +7,18 @@
     "verified_on": "2026-08-05",
     "note": "This pinned snapshot reproduces the reported sample size and token total. The historical project did not record its exact source commit; per-file checksums are enforced in sampling.py."
   },
+  "submitted_paper_source": {
+    "original_filename": "LLM_Based_Loanword_Detection_in_German_Parliamentary_Debates__1860__2020__1_.zip",
+    "sha256": "59f6d460e5a60183c8ae07388d1654fcb3bcde82999af7183f4bcd8c0d1a26fc",
+    "committed_path": "paper/submitted",
+    "main_document": "paper/submitted/main.tex",
+    "compiler": "pdfLaTeX"
+  },
   "committed_artifacts": {
+    "data/processed/reported_harmonic_mean.csv": {
+      "sha256": "70af3cc0ae23b6bc68692d0449cd42a6269f2062d746a433fb17a92dbd1b506b",
+      "note": "Extracted directly from the Harmonic Mean table in paper/submitted/experiments.tex."
+    },
     "data/source/lemma_frequency_data.xlsx": {
       "sha256": "b303b968ef389e546d55048caa6d95d473f033024c21c4e39e1a0392ba0f774e"
     },
@@ -26,7 +37,7 @@
     },
     "data/processed/figure4_relative_change.csv": {
       "sha256": "775861206c63d2f072e1fda37ca8d37f7579aaf7933b78be0ddf631f8ae7fdd0",
-      "note": "Regenerated directly from the master and lemma-frequency workbooks."
+      "note": "Regenerated directly from the master workbook and the Lemma-frequency language-model pipeline workbook."
     }
   },
   "source_quality": {
@@ -36,7 +47,7 @@
       "nonblank_unique_lemma_pos_units": 20088,
       "blank_or_returned_lemma_mismatch_rows": 208,
       "inconsistent_lemma_pos_classes_across_decades": 343,
-      "note": "The 20,089 count includes one blank-NOUN key appearing in two decades; there are 20,088 nonblank unique keys. The historical workbook is preserved unchanged. Row-level flags are committed in lemma_classification_issues.csv; no class was guessed or overwritten."
+      "note": "The paper reports 20,089 distinct lemma–POS units. The workbook-level count includes one blank-NOUN unit appearing in two decades; there are 20,088 nonblank units. The historical workbook is preserved unchanged. Row-level flags are committed in lemma_classification_issues.csv; no class was guessed or overwritten."
     },
     "spelling_corrected_modernized_sentences.xlsx": {
       "sentences": 12444,
@@ -60,9 +71,9 @@
       "status": "missing",
       "note": "The classification workbooks survive, but the raw manual/API response logs and request identifiers are not committed."
     },
-    "token_level_gold_alignment": {
+    "token_level_human_benchmark_alignment": {
       "status": "missing",
-      "note": "The benchmark stores sentence-level outcome counts rather than a token-level adjudicated alignment."
+      "note": "The Human benchmark stores sentence-level outcome counts rather than a token-level adjudicated alignment."
     }
   }
 }

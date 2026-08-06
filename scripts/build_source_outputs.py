@@ -60,7 +60,7 @@ def main() -> None:
     print(lemma_workbook_summary(args.lemma_workbook))
     print(
         f"Saved {len(trends)} lemma trend rows, {len(issues)} flagged rows, "
-        f"and {len(figure4)} Figure 4 rows."
+        f"and {len(figure4)} relative-change comparison rows."
     )
 
 

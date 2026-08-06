@@ -1,0 +1,123 @@
+
+\section{Methods}
+\label{sec:methods}
+
+
+\angelina{
+Figure~\ref{fig:pipeline} summaries the complete workflow. 
+}
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.97\textwidth]{figures/pipeline.png}
+\caption{Project workflow. After sentence extraction, the full dataset was annotated with GPT-5.5 with large batches, with the Lemma-frequency language model pipeline and with the Kaikki dictionary pipeline for trend analyses. These methods together with the GPT-5.5 with small batches and the GPT-5.4 mini with small batches were compared with a human benchmark of 68 sentences.}
+\label{fig:pipeline}
+\end{figure*}
+
+
+
+
+
+\subsection{Operational definition of loanwords}
+\label{sec:loanword-definition}
+We define a loanword as an established lexical item that entered German from another language. Anglicisms entered German from English, Gallicisms
+from French, and Latinisms directly from Latin. Arabic-origin borrowings were additionally considered in the Kaikki and lemma-frequency pipelines, but Arabic was not an output category in the sentence-level GPT methods.
+Classification follows the immediate donor language rather than the deepest etymological origin. Thus, a word with a Latin root is not counted as a Latinism if it entered German through French or English, and an
+inherited Germanic word is not counted as an Anglicism merely because it is related to an English word. Established borrowings remain included even
+when they are fully integrated into German spelling, grammar, or everyday vocabulary.
+
+The analysis is conducted at token level, so repeated occurrences are counted separately. Compounds are treated as single lexical units and are
+counted when they contain a clearly borrowed component. For example, \textit{Reichsjustizamt} is counted as one Latinism because it contains the Latin-derived component \textit{Justiz}.
+
+Personal names, place names, organizations, institutions, political parties, companies, trademarks, abbreviations, and document numbers are excluded unless the form also functions independently as an established lexical borrowing. Uncertain or disputed items are excluded from the category counts and recorded separately as \textit{uncertain cases}. When Duden lists two possible immediate donor languages, both documented
+categories are accepted in the benchmark comparison.
+
+
+\subsection{GPT-5.5 Classification with Large Batches}
+
+We created a detailed prompt defining Anglicisms, Gallicisms, and Latinisms, specifying the exclusion criteria, and instructing GPT-5.5 to
+verify its classifications using Pfeifer, Wiktionary, Duden, and DWDS.
+
+Each prompt contained a large batch of 50 sentences and was submitted manually. This batch size was selected after preliminary trials with more
+than 50 sentences, which produced less consistent classifications and made individual errors and omissions harder to identify. We therefore chose 50 sentences as a practical compromise between classification quality and the
+number of manual model interactions.
+
+The method was applied to the complete diachronic sample: 750 sentences for each of 17 standard decades and all 444 available sentences from the 1940s. Although large batches reduced the number of interactions, they may also have introduced cross-sentence influence, since lexical patterns or category decisions made earlier in a batch could affect later predictions.
+The resulting classifications were used in the diachronic trend analysis.
+
+
+\subsection{GPT-5.5 Classification with Small Batches}
+
+We used the same prompt and reference sources as in the large-batch method, but supplied only one sentence per prompt. Each prompt was submitted manually in a separate chat to minimise cross-sentence influence, since predictions could not be affected by lexical patterns or category decisions from earlier sentences in the batch.
+Because this procedure was time-consuming, it was applied only to the human benchmark of four sentences per decade. The resulting predictions were used for comparison with the human annotation rather than for the
+complete diachronic trend analysis.
+
+\subsection{GPT-5.4 mini Classification with Small Batches}
+GPT-5.4 mini was implemented as an automated sentence-level Python
+pipeline using an API. As in the small-batch GPT-5.5 method, one sentence was processed per prompt. The model was instructed to identify Anglicisms, Gallicisms, and Latinisms according to the exclusion criteria and to return the predictions in a structured format. Unlike GPT-5.5, it
+was not instructed to consult dictionaries and instead relied on its internal knowledge.
+
+The pipeline read the sentences from an input spreadsheet, generated and submitted one request per sentence, and stored the response together with the sentence ID and decade in an output spreadsheet. It was applied to the same 68 benchmark sentences as the small-batch GPT-5.5 method. Raw responses and processing-status fields were retained so that API errors or
+invalid outputs could be distinguished from valid responses containing no
+predicted loanwords.
+
+
+
+
+
+\subsection{Lemma-frequency language-model pipeline}
+
+We developed a context-reduced pipeline to decrease the number of
+language-model classifications. The underlying assumption was that donor language is often a relatively stable property of a lexical item. Therefore, repeated occurrences of the same lemma did not need to be classified separately. Instead, each lemma--part-of-speech (POS) unit was
+classified once, and its decade-specific frequencies were restored
+afterwards. 
+
+The sampled sentences were processed in Python using the German spaCy model \texttt{de\_core\_news\_lg}, which provides tokenisation, POS
+tagging, lemmatisation, and named-entity recognition. We retained
+alphabetic nouns, lexical verbs, and adjectives and removed function words, auxiliary verbs, numbers, non-alphabetic tokens, proper names, and named entities.
+
+For each retained occurrence, the pipeline recorded its surface form, lemma, POS tag, and decade. Frequencies were then aggregated by decade, and each lemma was combined with its POS tag to form a separate classification unit. This distinction preserves cases in which the same lemma spelling occurs with different grammatical functions or meanings.
+
+The preprocessing stage retained 121,609 content-word occurrences,
+representing 19,801 distinct lemma strings and 20,089 distinct
+lemma--POS units. The larger number of lemma--POS units results from lemmas that occur with more than one POS tag.
+
+GPT-5.5 classified the lemma--POS units in batches of 200. The prompt assigned exactly one of six labels: \textit{Anglicism},
+\textit{Gallicism}, \textit{Latinism}, \textit{Arabic}, \textit{none},
+or \textit{uncertain}. It instructed the model to classify each unit according to its immediate donor language and to use Duden as the primary etymological source. This choice was made because the human benchmark was also annotated mainly using Duden, thereby improving comparability between
+the model predictions and the reference annotations. DWDS and Wiktionary were used as secondary sources when Duden did not provide sufficient or unambiguous etymological information.
+
+The predicted labels were then joined with the decade-specific frequency table. For example, if a lemma--POS unit was classified as a Latinism and occurred ten times in 1900 and fifteen times in 1910, it contributed ten Latinism occurrences to the 1900 count and fifteen to the 1910 count.
+Thus, each unit was classified only once, while all of its corpus
+occurrences were retained in the diachronic analysis.
+
+The main limitation of this method is that classification is performed without the original sentence context. This assumption is reasonable for many established borrowings with stable etymological classifications, but context may still be necessary for homonyms, polysemous forms, and tokens
+that were incorrectly or ambiguously lemmatised. The
+\textit{uncertain} label was therefore included for cases in which a reliable context-independent classification was not possible.
+
+
+\subsection{Kaikki dictionary pipeline}
+The Kaikki pipeline was implemented in Python using the machine-readable German Wiktionary extract provided by Kaikki \citep{kaikki-german}. Before lookup, historical spellings were modernised with GPT-5.5 to improve dictionary matching. For example, \textit{correct} and \textit{Landestheile} were converted to \textit{korrekt} and \textit{Landesteile}.
+
+The script queried the dictionary for matching token or lemma entries and searched their etymology fields for explicit references to borrowing from
+English, French, Latin, or Arabic. For each token, it recorded whether a match was found, the relevant etymology text, and the assigned donor
+category. The resulting counts were then aggregated by decade.
+
+Using the same dictionary and matching criteria across all runs makes the method reproducible. However, it may miss compounds, inflected or derived forms, historical variants, and  alternative spellings without a matching dictionary entry.
+
+
+
+
+
+
+
+\subsection{Human benchmark}
+The benchmark contains four sentences from each of the 17 decades, resulting in 68 sentences and 2,050 tokens. One project member manually annotated Anglicisms, Gallicisms, Latinisms, and Arabic-origin borrowings.
+
+Duden was used as the primary etymological source. DWDS and Wiktionary were consulted when Duden provided insufficient or ambiguous information. The lemma-frequency prompt followed the same source hierarchy, with Duden
+as the primary reference, to reduce differences caused solely by the use of different lexical resources.
+
+Words were classified according to the immediate donor language rather than their deepest historical origin. Thus, English- or French-derived words with deeper Latin roots were not automatically classified as
+Latinisms. When Duden documented two possible immediate donor languages, both were accepted as correct during evaluation. Compounds were counted as single token occurrences; when more than one donor category was documented as applicable, any of those categories was accepted as a
+correct match.

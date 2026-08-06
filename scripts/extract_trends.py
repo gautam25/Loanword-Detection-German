@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export the master's GPT batch-50 and exact-dictionary trend tables."""
+"""Export trend tables stored for two methods in the master workbook."""
 
 from argparse import ArgumentParser
 from pathlib import Path
@@ -10,8 +10,9 @@ from loanword_detection.trends import extract_normalized_trends
 def main() -> None:
     parser = ArgumentParser(
         description=(
-            "Export normalized GPT-5.5 batch-50 and exact-dictionary rates "
-            "stored in the master workbook. Figure 4 is built separately by "
+            "Export normalized rates for GPT-5.5 Classification with Large "
+            "Batches and the Kaikki dictionary pipeline stored in the master "
+            "workbook. The relative-change comparison is built separately by "
             "scripts/build_source_outputs.py."
         )
     )

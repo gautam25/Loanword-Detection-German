@@ -1,0 +1,46 @@
+\section{Data}
+\label{sec:data}
+\gautam{
+\subsection{Diachronic corpus and sampling}
+We use automatically parsed German parliamentary proceedings distributed with the \textit{syntaxchange} project. The data are based on the DeuPARL
+corpus \citep{walter-etal-2021-deuparl,chen-etal-2026-syntax} and are organised into decade-labelled files covering 1860 to 2020. As expected for a long-term historical corpus, the material contains spelling variation and occasional OCR or parsing errors.
+
+To obtain broadly comparable samples while preserving sentence-length diversity, we divide the sentences in each decade into short, medium, and long groups. We sample 250 sentences from each group using a fixed random
+seed, producing 750 sentences for each of 16 decades. Only 444 eligible sentences are available for the 1940s, so all of them are retained. The resulting diachronic sample contains 12,444 sentences and 369,467 tokens.
+Most decades contain approximately 22,000 tokens, whereas the 1940s contain 14,312 tokens.
+
+\subsection{Human benchmark sample}
+
+For evaluation, we select four sentences from each of the 17 decades,
+resulting in a benchmark of 68 sentences and 2,050 tokens. The benchmark
+contains 147 manually annotated English-, French-, or Latin-derived
+loanword occurrences and one Arabic-origin occurrence. The annotation
+criteria and evaluation procedure are described in
+Section~\ref{sec:methods}.
+}
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Statistic & Value \\
+\midrule
+Decade labels & 17 \\
+Total sentences & 12,444 \\
+Total tokens & 369,467 \\
+Sentences per standard decade & 750 \\
+Sentences in the 1940s & 444 \\
+Benchmark sentences & 68 \\
+Benchmark tokens & 2,050 \\
+English/French/Latin benchmark items & 147 \\
+Arabic-origin benchmark items & 1 \\
+\bottomrule
+\end{tabular}
+\caption{Summary of the diachronic sample and human benchmark.}
+\label{tab:data-stats}
+\end{table}
+
+
+
+
+

@@ -2,22 +2,22 @@
 
 ## Scope
 
-Annotate established lexical borrowings in German from four donor languages: English, French, Latin, and Arabic.
+Define a loanword as an established lexical item that entered German from another language. Annotate Anglicisms, Gallicisms, Latinisms, and Arabic-origin borrowings.
 
 ## Core decision rule
 
-Classify a word by the **immediate donor language through which it entered German**, not by its ultimate historical root. A word with an Arabic or Latin ancestor is not automatically an Arabic-origin word or Latinism if German borrowed it through French or another language.
+Classify a word by the **immediate donor language** rather than the deepest etymological origin. Anglicisms entered German from English, Gallicisms from French, and Latinisms directly from Latin. A word with an Arabic or Latin ancestor is not automatically an Arabic-origin borrowing or Latinism if German borrowed it through French or another language.
 
 ## Counting unit
 
-Count token occurrences. Repeated occurrences in the same sentence are counted repeatedly. The benchmark should retain one row per annotated occurrence in a future token-level version.
+Conduct the analysis at token level. Count repeated occurrences separately. Treat compounds as single lexical units and count them when they contain a clearly borrowed component.
 
 ## Exclusions
 
 Do not count:
 
 - inherited Germanic vocabulary;
-- proper names, people, places, institutions, parties, companies, or trademarks;
+- personal names, place names, organizations, institutions, political parties, companies, and trademarks;
 - abbreviations and document numbers;
 - words whose only connection to a donor language is a distant etymological ancestor;
 - disputed items without sufficient evidence.

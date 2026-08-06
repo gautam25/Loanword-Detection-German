@@ -252,7 +252,7 @@ def build_figure4_table(
     lemma_path: str | Path,
     normalized_trends_path: str | Path,
 ) -> pd.DataFrame:
-    """Build the report's GPT batch-50 versus lemma-frequency comparison."""
+    """Build the paper's two-method relative-change comparison."""
 
     normalized = pd.read_csv(normalized_trends_path)
     gpt = normalized[

@@ -76,5 +76,8 @@ def validate_report_workbook(path: str | Path) -> list[str]:
         )
     gold = int(scores["gold_total_evaluated"].sum())
     if gold != EXPECTED_BENCHMARK_GOLD:
-        problems.append(f"Benchmark has {gold} gold occurrences; expected {EXPECTED_BENCHMARK_GOLD}")
+        problems.append(
+            f"Human benchmark has {gold} evaluated occurrences; "
+            f"expected {EXPECTED_BENCHMARK_GOLD}"
+        )
     return problems

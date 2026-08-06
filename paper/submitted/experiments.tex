@@ -1,0 +1,144 @@
+\section{Experiments and Results}
+\label{sec:results}
+
+\subsection{Model Comparison}
+\angelina{
+For this comparison, the annotation of four sentences from each decade was taken of all methods and compared to the manually annotated human benchmark. Hence, the comparison was on 68 sentences total with 2050 words, which is approximately 30 words per sentence. The comparison was mainly on Anglicisms, Gallicisms and Latinisms with some explorative data about Arabic-origin words.\\
+The evaluation criteria created for this comparison are as follows: exact match, category error, missing and false positive. An exact match was achieved when the model correctly recognized a word as a loanword and classified it in the correct category. A category error was observed if the model was able to correctly recognize the word as a lexical borrowing, but classified it in the wrong category, e.g. an original Gallicism in the category of Latinisms. The category missing was assigned if a loanword which was annotated in the human benchmark was not recognized as such by the model at all. A false positive error was observed if the model categorized a word as a loanword  which was not categorized as such in the human benchmark. The amount of exact matches, wrong category words and missing words are given in percentage based on how many loanwords were classified in the human benchmark. For the false positive category, the amount will be given in percentages reflecting the original amount of loanwords classified by the human benchmark, specifically this means that it is based on 100\% of the found loanwords showing how much more percent would have to be added on top of the existing amount if the false positive were to be included (e.g., 10 original loanwords, the model classifies two false positives, hence the percentage of false positives is 20\% based on the original amount)\\
+}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/final_gold_outcomes.png}
+\caption{Performance overview for all five methods showing the percentages of exact matches, wrong category classifications and missing words based on the classified loanwords of the human benchmark.}
+\label{fig:gold-outcomes}
+\end{figure}
+
+\angelina{
+Figure~\ref{fig:gold-outcomes} shows an overview of the performance of the models not including false positive errors. This figure gives a strong indication for the second research question, as it clearly shows that the Kaikki dictionary lookup and the GPT-5.4 mini with small batches method performed substantially worse than the other three methods utilizing GPT-5.5, as they have below 20\% of exact matches and above 70\% of missing words. The three methods utilizing GPT-5.5 as the used LLM perform more similar to each other with achieving exact matches between 57\% and 84\%. When only looking at this figure, the method using GPT-5.5 with small batches achieved the most accurate results. \\
+However, when looking at the amount of false positive occurrences, it can be seen that both methods using small batches in their prompts have a much higher rate in false positive occurrences compared to the other methods. For the GPT-5.5 with large batches and the Kaikki dictionary lookup the false positives only amounted to 2\% for each while it increased to 25\% for the GPT-5.4 mini with small batches and to 18\% for the GPT-5.5 with small batches methods. For the lemma-frequency language model pipeline no false positives could be counted as it is not a sentence-based method.\\
+To take the false positives into account for an evaluation, the scores were first normalized per 1000 tokens. Then the \textit{Exact Match Precision} and \textit{Exact Match Recall} were calculated using the following formula where EM denotes Exact Match, CE denotes Category Error, M denotes Missing and FP denotes False Positive. This was done to answer the questions:\\
+Of all the loanwords the model predicted, how many were exact matches (completely correct)?
+\begin{equation}
+\text{Exact Match Precision}=\\
+\frac{\mathrm{EM}}
+{\mathrm{EM} + \mathrm{CE} + \mathrm{FP}}
+\end{equation}\\
+Of all the loanwords classified by the human benchmark, how many did the model find and categorized correctly?
+\begin{equation}
+\text{Exact Match Recall}
+=
+\frac{\mathrm{EM}}
+{\mathrm{EM} + \mathrm{CE} + \mathrm{M}}
+\end{equation}
+These two values were used to create a balanced score, which takes all categories including the false positives into account when giving a performance score. This score is based on the F1 and harmonic mean calculation.
+\begin{equation}
+\begin{aligned}
+\text{Harmonic Mean}=\\
+2*\frac{\text{EM Precision} * \text{EM Recall}}{\text{EM Precision} + \text{EM Recall}}
+\end{aligned}
+\end{equation}\\
+The results of this calculation, as shown in Figure~\ref{fig:balanced_match_score} present a clear picture, that the three methods employing GPT-5.5 as the utilized LLM-model perform consistently better than the other two methods. Overall, GPT-5.5 classification with small batches had the highest harmonic mean with 79,47\%. This is closely followed by the Lemma-frequency language-model pipeline with 71,31\% and the GPT-5.5 classification with large batches with 69\%. In comparison, the Kaikki dictionary pipeline only achieved a minimal harmonic mean score, as can be seen in Table~\ref{tab:klein}.
+}
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{|c|c|}
+    \hline
+    Model & Harmonic Mean \\
+    \hline
+    GPT-5.5 (small) & 79,47\% \\
+    \hline
+    Lemma Frequency & 71,31\% \\
+    \hline
+    GPT-5.5 (large) & 69,00\% \\
+    \hline
+    GPT-5.4 mini (small) & 18,10\% \\
+    \hline
+    Kaikki Pipeline & 17\% \\
+    \hline
+  \end{tabular}
+  \caption{Harmonic Mean of all methods with higher score indicating better performance.}
+  \label{tab:klein}
+\end{table}
+\angelina{
+This answers the second research question about how accurately dictionary lookup and language-model methods are able to identify loanwords relative to human annotation, by showing that language-model methods overall performed better than the dictionary method.
+}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/balance_match_score.png}
+\caption{HArmonic Mean for all methods, where light green denotes Lemma-frequency language-model pipeline, black denotes GPT-5.5 with large batches, gray denotes GPT-5.5 with small batches, red denotes the Kaikki dictionary pipeline and brown denotes GPT-5.4 mini with small batches.}
+\label{fig:balanced_match_score}
+\end{figure}
+
+\subsection{Trend Analyses}
+\angelina{
+Trend analyses were done with the methods GPT-5.5 with large batches, Kaikki dictionary pipeline and lemma-frequency language-model pipeline. When looking at the absolute amounts, Latinisms were consistently the most lexical borrowings of the German language closely followed by Gallicisms (see Appx. 1). In comparison there were a substantially smaller amount of Anglicisms observed over the decades and the amount of Arabic-origin words was so small that it can be neglected. Moreover, most classified Arabic-orgin words were misclassifications as the models used the deeper etymology where Arabic is present, but it arrives in the German language mostly through Latin. Furthermore, the Kaikki dictionary lookup was excluded from the trend analysis as the performance in the model comparison was substantially worse compared to the other two methods.\\
+}
+
+\begin{figure*}[t]
+    \centering
+    \renewcommand{\arraystretch}{1.2}
+    \setlength{\tabcolsep}{3pt}
+
+    \begin{tabular}{
+        >{\raggedright\arraybackslash}m{0.13\textwidth}
+        >{\centering\arraybackslash}m{0.27\textwidth}
+        >{\centering\arraybackslash}m{0.27\textwidth}
+        >{\centering\arraybackslash}m{0.27\textwidth}
+    }
+
+        &
+        \textbf{Anglicisms}
+        &
+        \textbf{Gallicisms}
+        &
+        \textbf{Latinisms}
+        \\[0.5em]
+
+        \textbf{GPT-5.5 (large)}
+        &
+        \includegraphics[width=\linewidth]{figures/gpt_anglicism.png}
+        &
+        \includegraphics[width=\linewidth]{figures/gpt_gallicism.png}
+        &
+        \includegraphics[width=\linewidth]{figures/gpt_latinism.png}
+        \\
+
+        \textbf{Lemma Frequency}
+        &
+        \includegraphics[width=\linewidth]{figures/lemma_anglicism.png}
+        &
+        \includegraphics[width=\linewidth]{figures/lemma_gallicism.png}
+        &
+        \includegraphics[width=\linewidth]{figures/lemma_latinism.png}
+        \\
+
+    \end{tabular}
+
+    \caption{Relative change in the frequency of loanword categories compared with the 1860 baseline (for Arabic-origin see Appx. 2). The dotted lines denote the raw data while the solid line denotes the mean over three years (previous, current, next).}
+    \label{fig:relative-change-comparison}
+\end{figure*}
+
+
+
+
+
+
+
+
+
+
+
+
+
+\angelina{
+As can be seen in Figure~\ref{fig:relative-change-small-multiples} while Anglicisms in their absolute amount make up a very small part of lexical borrowings in the German language, they had the strongest increase of frequency of usage over the years, specifically from 1960 onward showing an up to 900\% in 2020 with one model in comparison to 1860. In comparison Gallicisms and Latinism show an increase of only up to 100\% in 2020 while the GPT-5.5 with large batches even observes a decrease in the usage of Gallicisms. However, fluctuations with Anglicisms might partially be higher due to the absolute amount of Anglicisms being very small, so that fewer changes have a bigger impact. Still, both methods showed a decrease in the usage of Anglicisms into the negative space for 1890 and a small peak at 1900 and 1920. When looking at Gallicisms and Latinisms in more detail, a similar trend can be observed. A general decrease around 1880 can be seen, while the increase of usage of Gallicisms peaks around 1920. For Latinisms, the trend of a decrease in usage appeared later, around 1910, but in comparison to Gallicisms there is also no clear peak with a following decrease after that period, rather a steady increase in the usage of Latinisms is noted for both methods. Also the Arabic-origin words show the strongest increase in 1920 compared to the previous decade (see Appx. 2). Overall, the fluctuation especially for Gallicisms and Anglicisms are decreasing over time.
+These findings answer our first research question of how the frequencies of Anglicisms, Gallicisms, Latinisms and Arabic-origin loanwords change over time.\\
+This seems to be indicated by the highest frequencies for loanwords for certain time periods as well, as the words for older periods experience a lot of change while staying relatively consistent for newer periods, especially for Latinisms and Gallicisms (see Appx. 3).  
+}
+
+
+
+
+

@@ -1,0 +1,6 @@
+﻿method_id,method,harmonic_mean_percent
+gpt_5_5_single,GPT-5.5 Classification with Small Batches,79.47
+lemma_frequency,Lemma-frequency language-model pipeline,71.31
+gpt_5_5_batch_50,GPT-5.5 Classification with Large Batches,69.0
+gpt_5_4_mini_single,GPT-5.4 mini Classification with Small Batches,18.1
+dictionary_exact,Kaikki dictionary pipeline,17.0

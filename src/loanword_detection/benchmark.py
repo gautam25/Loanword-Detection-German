@@ -139,7 +139,7 @@ def evaluate_manual_scores(
     scores: pd.DataFrame,
     methods: Iterable[str] = METHOD_COLUMNS,
 ) -> pd.DataFrame:
-    """Calculate detection and strict category metrics with a fixed gold denominator."""
+    """Calculate post-submission accounting checks with a fixed denominator."""
 
     output: list[dict[str, object]] = []
     for method in methods:

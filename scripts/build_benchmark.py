@@ -20,7 +20,10 @@ def main() -> None:
     metrics.to_csv(args.output_dir / "benchmark_metrics.csv", index=False, encoding="utf-8-sig")
 
     print(f"Evaluated sentences: {len(scores)}")
-    print(f"Gold loanword occurrences (English/French/Latin): {scores['gold_total_evaluated'].sum()}")
+    print(
+        "Human benchmark loanword occurrences (English/French/Latin): "
+        f"{scores['gold_total_evaluated'].sum()}"
+    )
     print(metrics.to_string(index=False))
 
 

@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hyperref]{acl2020}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage{comment}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{ragged2e}
+\newif\ifauthorcolors
+\authorcolorsfalse
+
+\definecolor{angelinacolor}{RGB}{150,0,120}
+\definecolor{gautamcolor}{RGB}{0,150,0}
+  
+
+\newcommand{\angelina}[1]{%
+\ifauthorcolors{\color{angelinacolor}#1}\else#1\fi}
+\newcommand{\gautam}[1]{%
+\ifauthorcolors{\color{gautamcolor}#1}\else#1\fi}
+
+\aclfinalcopy
+
+\newcommand\BibTeX{B\textsc{ib}\TeX}
+\newcommand{\todo}[1]{\textbf{[TODO: #1]}}
+
+\title{LLM-Based Loanword Detection in German Parliamentary Debates, 1860--2020}
+
+\author{Gautam Sinha \qquad Angelina Trümper \\
+  University of Technology Nuremberg (UTN) \\
+  Deep Learning for Digital Humanities}
+
+\date{}
+
+\begin{document}
+\pagestyle{plain}
+\maketitle
+
+\begin{abstract}
+
+\gautam{
+Lexical borrowings provide evidence of long-term language contact, but the historical trends obtained may depend strongly on the selected
+detection method. We investigate Anglicisms, Gallicisms, Latinisms, and Arabic-origin borrowings in German parliamentary debates from 1860 to
+2020. We compare five detection configurations: GPT-5.5 with 50
+sentences per prompt, GPT-5.5 with one sentence per prompt, a
+sentence-level GPT-5.4 mini API pipeline, Kaikki dictionary lookup, and a lemma-frequency language-model pipeline. The latter classifies each
+lemma--part-of-speech (POS) combination once and restores its frequency in each decade. The methods are evaluated against a manually annotated benchmark of 68
+sentences containing 147 English-, French-, or Latin-derived loanword occurrences. Among the fully comparable methods, GPT-5.5 with one
+sentence per prompt achieves the highest overall benchmark performance, whereas exact dictionary lookup has substantially lower recall. The
+lemma-frequency pipeline enables efficient analysis of the complete
+diachronic sample, although removing sentence context introduces additional limitations.
+The evaluated trend methods produce different historical trajectories, particularly for Gallicisms and Latinisms. Anglicisms show the most
+consistent increase, especially in the later decades. These findings demonstrate that conclusions about diachronic borrowing depend partly on
+the selected detector and should therefore be supported by human
+annotation and careful error analysis. Code, prompts, annotations, and processed outputs are available in the accompanying repository.
+}
+\end{abstract}
+
+
+
+
+
+\input{introduction.tex}
+\input{related.tex}
+\input{sec1.tex}
+\input{Methods.tex}
+\input{experiments.tex}
+\input{discussion.tex}
+\input{conclusion.tex}
+
+\section*{Reproducibility Statement}
+Code, prompts, processed data, and Colab reproduction instructions are available at \url{https://github.com/gautam25/Loanword-Detection-German}.
+
+\bibliography{acl2020}
+\bibliographystyle{acl_natbib}
+
+\clearpage
+\appendix
+\input{appendix.tex}
+
+\end{document}
