@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Historical Loanword Detection in German Political Debates"
+title: "LLM-Based Loanword Detection in German Parliamentary Debates, 1860-2020"
 message: "Please cite this repository and the final course report when reusing the code or processed data."
 type: software
 authors:
@@ -9,3 +9,4 @@ authors:
     given-names: Angelina
 version: 0.1.0
 date-released: 2026-07-26
+repository-code: "https://github.com/gautam25/Loanword-Detection-German"

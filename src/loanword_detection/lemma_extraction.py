@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 from typing import Iterable
 
@@ -24,11 +24,21 @@ def load_decade_workbook(path: str | Path) -> pd.DataFrame:
         frame = pd.read_excel(path, sheet_name=sheet)
         if frame.empty:
             continue
-        sentence_col = next(
-            (col for col in frame.columns if str(col).strip().lower() == "sentence"),
-            frame.columns[0],
-        )
-        selected = frame[[sentence_col]].rename(columns={sentence_col: "sentence"})
+        normalized = {str(col).strip().casefold(): col for col in frame.columns}
+        sentence_col = normalized.get("sentence")
+        if sentence_col is None:
+            raise ValueError(f"Sheet {sheet!r} has no 'sentence' column.")
+        selected_columns = [sentence_col]
+        rename = {sentence_col: "sentence"}
+        for candidates, target in (
+            (("word_count", "word count"), "word_count"),
+            (("group", "category"), "group"),
+        ):
+            source = next((normalized[name] for name in candidates if name in normalized), None)
+            if source is not None:
+                selected_columns.append(source)
+                rename[source] = target
+        selected = frame[selected_columns].rename(columns=rename)
         selected = selected.dropna(subset=["sentence"]).copy()
         selected.insert(0, "decade", int(sheet))
         selected.insert(
@@ -58,8 +68,7 @@ def extract_lemma_frequencies(
         raise ValueError(f"Missing columns: {sorted(missing)}")
 
     allowed_pos = set(allowed_pos)
-    frequency: Counter[tuple[int, str]] = Counter()
-    pos_frequency: defaultdict[tuple[int, str], Counter[str]] = defaultdict(Counter)
+    frequency: Counter[tuple[int, str, str]] = Counter()
 
     records = sentences.dropna(subset=["sentence"])[["decade", "sentence"]]
     docs = nlp.pipe(records["sentence"].astype(str).tolist(), batch_size=batch_size)
@@ -75,23 +84,25 @@ def extract_lemma_frequencies(
             lemma = token.lemma_.casefold().strip()
             if not lemma:
                 continue
-            key = (int(decade), lemma)
+            key = (int(decade), lemma, token.pos_)
             frequency[key] += 1
-            pos_frequency[key][token.pos_] += 1
 
     rows: list[dict[str, object]] = []
-    for (decade, lemma), count in frequency.items():
+    for (decade, lemma, pos), count in frequency.items():
         rows.append(
             {
                 "decade": decade,
                 "lemma": lemma,
-                "pos": pos_frequency[(decade, lemma)].most_common(1)[0][0],
+                "pos": pos,
                 "frequency": count,
             }
         )
 
     return (
         pd.DataFrame(rows)
-        .sort_values(["decade", "frequency", "lemma"], ascending=[True, False, True])
+        .sort_values(
+            ["decade", "frequency", "lemma", "pos"],
+            ascending=[True, False, True, True],
+        )
         .reset_index(drop=True)
     )

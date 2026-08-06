@@ -45,16 +45,6 @@ DIRECT_PATTERNS = {
     ),
 }
 
-WEAK_MARKERS = (
-    "semantic loan",
-    "ultimately from",
-    "probably via",
-    "cognate with",
-    "compare also",
-    "influenced by",
-)
-
-
 def normalize_token(value: object) -> str:
     """Normalize a surface token without lemmatizing it."""
 
@@ -95,7 +85,7 @@ def classify_etymology(etymology_text: str) -> set[str]:
     """Return direct donor-language categories found in etymology text."""
 
     text = str(etymology_text or "").casefold()
-    if not text or any(marker in text for marker in WEAK_MARKERS):
+    if not text:
         return set()
     return {
         category

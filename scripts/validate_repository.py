@@ -1,17 +1,53 @@
 #!/usr/bin/env python3
-"""Run lightweight repository checks before a release or submission."""
+"""Validate repository structure and reported numerical invariants."""
 
+from argparse import ArgumentParser
+from hashlib import sha256
 from pathlib import Path
 import json
 import sys
 
+import pandas as pd
+from pandas.testing import assert_frame_equal
+
+from loanword_detection.benchmark import extract_manual_scores, evaluate_manual_scores
+from loanword_detection.report_validation import validate_report_workbook
+from loanword_detection.source_workbooks import (
+    build_figure4_table,
+    extract_lemma_trends,
+    lemma_quality_issues,
+    lemma_workbook_summary,
+    load_corrected_sentences,
+    validate_corrected_sentence_export,
+)
+from loanword_detection.trends import extract_normalized_trends
+
 ROOT = Path(__file__).resolve().parents[1]
+WORKBOOK = ROOT / "data/processed/dldh_master_analysis.xlsx"
+LEMMA_WORKBOOK = ROOT / "data/source/lemma_frequency_data.xlsx"
+CORRECTED_WORKBOOK = ROOT / "data/source/spelling_corrected_modernized_sentences.xlsx"
+NORMALIZED = ROOT / "data/processed/normalized_trends.csv"
 REQUIRED = [
+    ".github/workflows/tests.yml",
+    ".gitignore",
     "README.md",
     "pyproject.toml",
     "requirements.txt",
+    "requirements-lock.txt",
+    "data/source_manifest.json",
+    "data/source/lemma_frequency_data.xlsx",
+    "data/source/spelling_corrected_modernized_sentences.xlsx",
+    "data/processed/dldh_master_analysis.xlsx",
+    "data/processed/benchmark_manual_scores.csv",
+    "data/processed/benchmark_metrics.csv",
+    "data/processed/normalized_trends.csv",
+    "data/processed/lemma_frequency_trends.csv",
+    "data/processed/lemma_classification_issues.csv",
+    "data/processed/figure4_relative_change.csv",
+    "docs/reproducibility.md",
     "prompts/sentence_level_three_categories.txt",
-    "docs/annotation_guidelines.md",
+    "prompts/sentence_level_four_categories.txt",
+    "prompts/lemma_classification.txt",
     "notebooks/01_extract_sentences.ipynb",
     "notebooks/02_extract_lemmas.ipynb",
     "notebooks/03_dictionary_lookup.ipynb",
@@ -21,21 +57,130 @@ REQUIRED = [
 ]
 
 
+def _compare_csv(expected_path: Path, actual: pd.DataFrame, label: str) -> str | None:
+    expected = pd.read_csv(expected_path)
+    try:
+        assert_frame_equal(
+            expected.reset_index(drop=True),
+            actual.reset_index(drop=True),
+            check_dtype=False,
+            check_exact=False,
+            rtol=1e-9,
+            atol=1e-8,
+        )
+    except AssertionError as exc:
+        return f"{label} does not match regeneration: {str(exc).splitlines()[0]}"
+    return None
+
+
+def _file_digest(path: Path) -> str:
+    return sha256(path.read_bytes()).hexdigest()
+
+
 def main() -> int:
+    parser = ArgumentParser()
+    parser.add_argument(
+        "--strict-provenance",
+        action="store_true",
+        help="Fail for unresolved historical provenance and source-quality warnings.",
+    )
+    args = parser.parse_args()
     problems: list[str] = []
+    warnings: list[str] = []
+
     for relative in REQUIRED:
         if not (ROOT / relative).exists():
             problems.append(f"Missing: {relative}")
+
+    if WORKBOOK.exists():
+        problems.extend(validate_report_workbook(WORKBOOK))
+        scores = extract_manual_scores(WORKBOOK, include_arabic=False)
+        metrics = evaluate_manual_scores(scores)
+        trends = extract_normalized_trends(WORKBOOK)
+        for path, frame, label in (
+            (ROOT / "data/processed/benchmark_manual_scores.csv", scores, "benchmark scores"),
+            (ROOT / "data/processed/benchmark_metrics.csv", metrics, "benchmark metrics"),
+            (NORMALIZED, trends, "workbook trend table"),
+        ):
+            if path.exists() and (mismatch := _compare_csv(path, frame, label)):
+                problems.append(mismatch)
+
+    if LEMMA_WORKBOOK.exists() and NORMALIZED.exists():
+        frames = [
+            extract_lemma_trends(LEMMA_WORKBOOK, NORMALIZED, alignment_policy=policy)
+            for policy in ("as_stored", "aligned_only")
+        ]
+        regenerated_trends = pd.concat(frames, ignore_index=True)
+        checks = (
+            (
+                ROOT / "data/processed/lemma_frequency_trends.csv",
+                regenerated_trends,
+                "lemma trends",
+            ),
+            (
+                ROOT / "data/processed/lemma_classification_issues.csv",
+                lemma_quality_issues(LEMMA_WORKBOOK),
+                "lemma quality issues",
+            ),
+            (
+                ROOT / "data/processed/figure4_relative_change.csv",
+                build_figure4_table(LEMMA_WORKBOOK, NORMALIZED),
+                "Figure 4 table",
+            ),
+        )
+        for path, frame, label in checks:
+            if path.exists() and (mismatch := _compare_csv(path, frame, label)):
+                problems.append(mismatch)
+        summary = lemma_workbook_summary(LEMMA_WORKBOOK)
+        if summary["unique_lemma_pos_units"] != 20_089:
+            problems.append("Lemma workbook does not contain 20,089 unique lemma-POS units")
+        warnings.append(
+            "The reported 20,089 lemma-POS keys include one blank-NOUN key "
+            "(20,088 nonblank keys). The source workbook also contains "
+            f"{summary['unusable_or_misaligned_rows']} blank/misaligned rows and "
+            f"{summary['inconsistent_lemma_pos_classes']} lemma-POS units with inconsistent "
+            "classes across decades; see lemma_classification_issues.csv."
+        )
+
+    if CORRECTED_WORKBOOK.exists():
+        if len(load_corrected_sentences(CORRECTED_WORKBOOK)) != 12_444:
+            problems.append("Corrected-sentence workbook does not contain 12,444 rows")
+        problems.extend(validate_corrected_sentence_export(CORRECTED_WORKBOOK, WORKBOOK))
 
     for path in (ROOT / "notebooks").glob("*.ipynb"):
         notebook = json.loads(path.read_text(encoding="utf-8"))
         if notebook.get("nbformat") != 4:
             problems.append(f"Unexpected notebook format: {path.name}")
-        if any(cell.get("outputs") for cell in notebook.get("cells", []) if cell.get("cell_type") == "code"):
+        if any(
+            cell.get("outputs")
+            for cell in notebook.get("cells", [])
+            if cell.get("cell_type") == "code"
+        ):
             problems.append(f"Saved outputs found: {path.name}")
         if not any(cell.get("cell_type") == "markdown" for cell in notebook.get("cells", [])):
             problems.append(f"No Markdown documentation: {path.name}")
 
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    if "USERNAME/REPOSITORY" in readme:
+        problems.append("README still contains the placeholder repository URL")
+
+    manifest_path = ROOT / "data/source_manifest.json"
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        for relative, metadata in manifest.get("committed_artifacts", {}).items():
+            path = ROOT / relative
+            if path.exists() and metadata.get("sha256") != _file_digest(path):
+                problems.append(f"Checksum mismatch: {relative}")
+        for label, resource in manifest.get("historical_gaps", {}).items():
+            if resource.get("status") != "resolved":
+                warnings.append(f"{label}: {resource.get('note', 'metadata missing')}")
+
+    if warnings:
+        print("Provenance and data-quality warnings:")
+        for warning in warnings:
+            print(f"- {warning}")
+        if args.strict_provenance:
+            problems.extend(warnings)
     if problems:
         print("Repository validation failed:")
         for problem in problems:

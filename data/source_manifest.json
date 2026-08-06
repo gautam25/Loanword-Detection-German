@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "corpus_verification_snapshot": {
+    "repository": "https://github.com/cyr19/syntaxchange",
+    "commit": "bed1b960bd714fec5d6a727426791a38ff50b5ea",
+    "path": "data/deuparl_final/parsed_v4_balanced_450_3/biaffine_lstm",
+    "verified_on": "2026-08-05",
+    "note": "This pinned snapshot reproduces the reported sample size and token total. The historical project did not record its exact source commit; per-file checksums are enforced in sampling.py."
+  },
+  "committed_artifacts": {
+    "data/source/lemma_frequency_data.xlsx": {
+      "sha256": "b303b968ef389e546d55048caa6d95d473f033024c21c4e39e1a0392ba0f774e"
+    },
+    "data/source/spelling_corrected_modernized_sentences.xlsx": {
+      "sha256": "ca7c53e96694942e24ef0f4ba58346144de29ba2c2de98e2f6a6844e23e4f29a"
+    },
+    "data/processed/dldh_master_analysis.xlsx": {
+      "sha256": "88d3a859020682e97b81f8213612b77f81e97a57f4eed12c9931ed7940a44607",
+      "note": "Human Benchmark!AP88 repaired from a circular reference to SUM(AP3:AP87)."
+    },
+    "data/processed/lemma_frequency_trends.csv": {
+      "sha256": "a1a1b073ccd6a7b9cce62c4b6e43d69ff6c5b765efdf74b9561a87d9c27b9670"
+    },
+    "data/processed/lemma_classification_issues.csv": {
+      "sha256": "29b384eae743a7a6c10cb6e50e80a14b449a1df176b10c9420434793e498fe4d"
+    },
+    "data/processed/figure4_relative_change.csv": {
+      "sha256": "775861206c63d2f072e1fda37ca8d37f7579aaf7933b78be0ddf631f8ae7fdd0",
+      "note": "Regenerated directly from the master and lemma-frequency workbooks."
+    }
+  },
+  "source_quality": {
+    "lemma_frequency_data.xlsx": {
+      "decade_specific_rows": 50489,
+      "unique_lemma_pos_units": 20089,
+      "nonblank_unique_lemma_pos_units": 20088,
+      "blank_or_returned_lemma_mismatch_rows": 208,
+      "inconsistent_lemma_pos_classes_across_decades": 343,
+      "note": "The 20,089 count includes one blank-NOUN key appearing in two decades; there are 20,088 nonblank unique keys. The historical workbook is preserved unchanged. Row-level flags are committed in lemma_classification_issues.csv; no class was guessed or overwritten."
+    },
+    "spelling_corrected_modernized_sentences.xlsx": {
+      "sentences": 12444,
+      "note": "After normalizing Excel quote escaping, every row matches the corresponding corrected-sentence column in the master workbook."
+    }
+  },
+  "historical_gaps": {
+    "kaikki_snapshot": {
+      "status": "missing",
+      "note": "The historical Kaikki retrieval date and dump checksum were not preserved."
+    },
+    "manual_gpt_identifiers": {
+      "status": "unavailable",
+      "note": "The exact identifiers and execution dates of the two manual GPT-5.5 runs were not preserved."
+    },
+    "spacy_model_version": {
+      "status": "missing",
+      "note": "The historical de_core_news_lg package version was not recorded; new reruns pin 3.8.0 and print model metadata."
+    },
+    "raw_model_responses": {
+      "status": "missing",
+      "note": "The classification workbooks survive, but the raw manual/API response logs and request identifiers are not committed."
+    },
+    "token_level_gold_alignment": {
+      "status": "missing",
+      "note": "The benchmark stores sentence-level outcome counts rather than a token-level adjudicated alignment."
+    }
+  }
+}

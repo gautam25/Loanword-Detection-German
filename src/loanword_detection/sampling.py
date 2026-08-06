@@ -4,16 +4,37 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+import hashlib
 import re
 from typing import Iterable
 
 import pandas as pd
 import requests
 
+SYNTAXCHANGE_COMMIT = "bed1b960bd714fec5d6a727426791a38ff50b5ea"
 DEFAULT_URL_TEMPLATE = (
-    "https://raw.githubusercontent.com/cyr19/syntaxchange/main/"
+    f"https://raw.githubusercontent.com/cyr19/syntaxchange/{SYNTAXCHANGE_COMMIT}/"
     "data/deuparl_final/parsed_v4_balanced_450_3/biaffine_lstm/{year}.conllu"
 )
+EXPECTED_SHA256 = {
+    1860: "1effe94ddcdfbd4d5a8a084b4c43732704a19b74fc4c4b201858e194f0dbabea",
+    1870: "4549f56ab876ff2e22f0cf17aa434d1efd4d8bab5e380d6f7b1f5285755dcc72",
+    1880: "0bfcebf022b5261412afcb3a278c29dee1ed4e36f32789f4c60fbe8c4da76ace",
+    1890: "8caded48bc326b2b03d66559cdd93b0a6e3aff486f1190a2c176033e18128722",
+    1900: "4d1d2d63a19268b553e04dbe503075937c3a422be64298f004b16fa0aa60457a",
+    1910: "4c0ed3647a01352a7c1bbc664d45b4343ee0107244d4aaeb7ca3083ad68ae002",
+    1920: "8ea6bb97b7435742eb76c30868faa1a635e8f3f4adbd12470e88781a1cca716d",
+    1930: "94391bdcc1d58cfe0312de958e6709a48fa2d5bb7fb0d9c89b2394936ed3c837",
+    1940: "cbe595687c7d9c3554bdacb8e9729b9cbc261ca718bc6e35cfe0f3d2247e8ec2",
+    1950: "a0a0e8bb10c1b7e9130b4809c1f6f2731223550dbfba2dfab220a9a0d99563aa",
+    1960: "f946ed81de3543b2fb4d43a8ca8c422feb72301423c5c290d3d27ec0220ce103",
+    1970: "19d335f3eb069d5f69e635ac638e0a3a6a1a0037fbefe48b2af16b0d2740204e",
+    1980: "8d455a4a4de223f2b32f8e21475bf29447415763627ca6f3ab70db54f7ea8a90",
+    1990: "5cd63771c8b56d5780ecaaf8f9f8503c3c75394b0105444d7502b8e13b9a6273",
+    2000: "b1a32e28059e55ece4564f5ececa8ec9b06919aa3eedcbdfbb66efbd96710421",
+    2010: "d3d9acbc6c15af3a060eb72ff2422e1f1a3671101146c05951daf8bfe4eaa258",
+    2020: "9b03b71f86f7de9309e571cfb77ab793220108c029226fdc5eb289dc703635a4",
+}
 WORD_PATTERN = re.compile(r"[A-Za-zÄÖÜäöüß0-9]+")
 
 
@@ -32,6 +53,7 @@ def download_conllu(
     output_dir: str | Path,
     url_template: str = DEFAULT_URL_TEMPLATE,
     timeout: int = 120,
+    verify_checksum: bool = True,
 ) -> Path:
     """Download one CoNLL-U file and fail loudly on HTTP errors."""
 
@@ -40,9 +62,21 @@ def download_conllu(
     output_path = output_dir / f"{year}.conllu"
     url = url_template.format(year=year)
 
+    if output_path.exists():
+        if verify_checksum and year in EXPECTED_SHA256:
+            actual = hashlib.sha256(output_path.read_bytes()).hexdigest()
+            if actual != EXPECTED_SHA256[year]:
+                raise ValueError(f"Checksum mismatch for cached {output_path.name}: {actual}")
+        return output_path
+
     response = requests.get(url, timeout=timeout)
     response.raise_for_status()
     output_path.write_bytes(response.content)
+    if verify_checksum and year in EXPECTED_SHA256:
+        actual = hashlib.sha256(response.content).hexdigest()
+        if actual != EXPECTED_SHA256[year]:
+            output_path.unlink(missing_ok=True)
+            raise ValueError(f"Checksum mismatch for downloaded {year}.conllu: {actual}")
     return output_path
 
 
