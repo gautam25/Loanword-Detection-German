@@ -12,6 +12,7 @@ Repository: https://github.com/gautam25/Loanword-Detection-German
 - the five reported Harmonic Mean values extracted directly from the submitted paper source;
 - the relative-change comparison regenerated from the master and Lemma-frequency language-model pipeline workbooks;
 - the submitted LaTeX source and figure assets;
+- the exact historical prompts supplied for GPT-5.5 Classification with Large Batches and the Lemma-frequency language-model pipeline;
 - pinned corpus URLs, per-file SHA-256 checks, dependency lock, tests, and CI.
 
 The source audit identified 208 blank or misaligned lemma-classification rows and 343 lemma–POS units with inconsistent classes across decades. The source workbook is unchanged, all affected rows are listed in `data/processed/lemma_classification_issues.csv`, and both the paper-reproduction series and an aligned-only sensitivity series are provided. See [docs/reproducibility.md](docs/reproducibility.md).

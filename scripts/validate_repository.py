@@ -51,6 +51,7 @@ REQUIRED = [
     "docs/terminology.md",
     "prompts/sentence_level_three_categories.txt",
     "prompts/sentence_level_four_categories.txt",
+    "prompts/gpt_5_5_large_batches.txt",
     "prompts/lemma_classification.txt",
     "notebooks/01_extract_sentences.ipynb",
     "notebooks/02_extract_lemmas.ipynb",

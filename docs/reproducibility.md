@@ -14,6 +14,7 @@ The repository separates source-preserving report reproduction from quality-cont
 - The relative-change series for GPT-5.5 Classification with Large Batches and the Lemma-frequency language-model pipeline, regenerated directly from the two source workbooks.
 - The submitted LaTeX source, figure assets, and figure-generation scripts.
 - The exact historical prompt used for the Lemma-frequency language-model pipeline, with its SHA-256 recorded in `data/source_manifest.json`.
+- The exact historical prompt used for GPT-5.5 Classification with Large Batches, with its SHA-256 recorded in `data/source_manifest.json`.
 
 Run `python scripts/validate_repository.py` to check these invariants, source checksums, formulas, notebooks, and committed CSV regeneration.
 
@@ -51,6 +52,8 @@ New corpus downloads are pinned to syntaxchange commit `bed1b960bd714fec5d6a7274
 - token-level adjudicated benchmark alignments.
 
 The submitted LaTeX source is now preserved in `paper/submitted/`; this previously missing item is resolved. The archive checksum is recorded in `paper/submitted/SOURCE_ARCHIVE_SHA256.txt`.
+
+The exact prompt for GPT-5.5 Classification with Large Batches is preserved in `prompts/gpt_5_5_large_batches.txt`. The condition used 50 sentences per batch even though the prompt states that it accepts up to 100 sentences. The exact historical prompt for GPT-5.5 Classification with Small Batches has not been independently supplied and is not inferred from the large-batch prompt.
 
 ## Post-submission accounting checks
 

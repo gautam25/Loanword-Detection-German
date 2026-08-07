@@ -15,6 +15,10 @@
     "compiler": "pdfLaTeX"
   },
   "committed_artifacts": {
+    "prompts/gpt_5_5_large_batches.txt": {
+      "sha256": "26e9c6cb4277c3d2c269f9e617a8c5180af165187056e21bbaa384a287023efa",
+      "note": "Exact historical prompt wording supplied by the author for GPT-5.5 Classification with Large Batches; 50 sentences were submitted per batch. Stored as UTF-8 with LF line ending."
+    },
     "prompts/lemma_classification.txt": {
       "sha256": "c4ebae1fa83db35bed2e95afc2866bcb9a6eb4e1a9be4e5eb5b6957993cbeba3",
       "note": "Exact historical lemma-classification prompt wording supplied by the author; stored as UTF-8 with LF line ending."
