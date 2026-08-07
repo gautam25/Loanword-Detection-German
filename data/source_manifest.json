@@ -15,6 +15,10 @@
     "compiler": "pdfLaTeX"
   },
   "committed_artifacts": {
+    "prompts/lemma_classification.txt": {
+      "sha256": "c4ebae1fa83db35bed2e95afc2866bcb9a6eb4e1a9be4e5eb5b6957993cbeba3",
+      "note": "Exact historical lemma-classification prompt wording supplied by the author; stored as UTF-8 with LF line ending."
+    },
     "data/processed/reported_harmonic_mean.csv": {
       "sha256": "70af3cc0ae23b6bc68692d0449cd42a6269f2062d746a433fb17a92dbd1b506b",
       "note": "Extracted directly from the Harmonic Mean table in paper/submitted/experiments.tex."

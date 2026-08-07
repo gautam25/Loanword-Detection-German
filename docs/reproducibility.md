@@ -13,6 +13,7 @@ The repository separates source-preserving report reproduction from quality-cont
 - Sentence-level benchmark score tables for the four methods stored in the master workbook.
 - The relative-change series for GPT-5.5 Classification with Large Batches and the Lemma-frequency language-model pipeline, regenerated directly from the two source workbooks.
 - The submitted LaTeX source, figure assets, and figure-generation scripts.
+- The exact historical prompt used for the Lemma-frequency language-model pipeline, with its SHA-256 recorded in `data/source_manifest.json`.
 
 Run `python scripts/validate_repository.py` to check these invariants, source checksums, formulas, notebooks, and committed CSV regeneration.
 
