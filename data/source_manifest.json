@@ -14,7 +14,27 @@
     "main_document": "paper/submitted/main.tex",
     "compiler": "pdfLaTeX"
   },
+  "revised_report": {
+    "original_filename": "LLM_Based_Loanword_Detection_in_German_Parliamentary_Debates__1860__2020__1_ (5).pdf",
+    "sha256": "eb9681aae7c30d4ca4f61a7f4a628fea898ffa5ce61cc9d5be9785763209876e",
+    "committed_path": "paper/revised/report_corrected_148.pdf",
+    "verified_count_locations": [
+      "abstract",
+      "Section 3.2",
+      "Table 2",
+      "Section 6.3"
+    ],
+    "note": "Author-supplied revised report using the authoritative master-workbook summary total of 148 evaluated Anglicism, Gallicism, and Latinism occurrences."
+  },
   "committed_artifacts": {
+    "paper/revised/report_corrected_148.pdf": {
+      "sha256": "eb9681aae7c30d4ca4f61a7f4a628fea898ffa5ce61cc9d5be9785763209876e",
+      "note": "Verified revised report with 148 in the abstract, Section 3.2, Table 2, and Section 6.3."
+    },
+    "prompts/gpt_5_5_large_batches_readable.md": {
+      "sha256": "13351d2690da19cfc6416935d0bd37c93aabee287db75e358a81d62ade396aa1",
+      "note": "Readability-only layout of the exact historical large-batch prompt; no experimental wording, categories, rules, or output fields were added."
+    },
     "prompts/gpt_5_5_large_batches.txt": {
       "sha256": "26e9c6cb4277c3d2c269f9e617a8c5180af165187056e21bbaa384a287023efa",
       "note": "Exact historical prompt wording supplied by the author for GPT-5.5 Classification with Large Batches; 50 sentences were submitted per batch. Stored as UTF-8 with LF line ending."
@@ -27,13 +47,29 @@
       "sha256": "70af3cc0ae23b6bc68692d0449cd42a6269f2062d746a433fb17a92dbd1b506b",
       "note": "Extracted directly from the Harmonic Mean table in paper/submitted/experiments.tex."
     },
+    "data/source/harmonic_mean_calculations.xlsx": {
+      "sha256": "6bc32817a9384e942cec85f4c0407f12d3778daaf6c83073257ab7060a9a13f3",
+      "note": "Original historical calculation workbook supplied by the author as Mappe1.xlsx; preserved byte-for-byte."
+    },
+    "data/processed/harmonic_mean_by_decade.csv": {
+      "sha256": "9b895492049f2d55e427ec6f22bde0d6a97370ac1c6efb98326315ef980e1c6f",
+      "note": "Regenerated 85-row method-decade table with historical outcomes, Exact Match Precision, Exact Match Recall, and Harmonic Mean."
+    },
+    "data/processed/harmonic_mean_gold_summary.csv": {
+      "sha256": "f49b3c02adf9531b127664b05e53548ac2a1eb5cbab6bc7ee1ba35c247eaeca2",
+      "note": "Source-preserving export of the calculation workbook's Gold Standard summary; it is not substituted for the source Human benchmark."
+    },
+    "data/processed/harmonic_mean_reproduction.csv": {
+      "sha256": "f42796eba61f67e164c1fc054224af2fac7e677d6fdf8cd1dae23f410e056a77",
+      "note": "Calculated 17-decade macro-averages compared with the Harmonic Mean values displayed in the submitted paper."
+    },
     "data/processed/benchmark_manual_scores.csv": {
-      "sha256": "3560d851e12906efbec99847107018bf92bd54f4c7ce1b2b04ea8b8b502c343b",
-      "note": "Regenerated evaluation table with the original Human benchmark word-list cells included alongside the historical counts and method-comparison outcomes."
+      "sha256": "538b9d515ebf95417225e861d5c1e024fd1a6e21fa7343c777c0c69f73f3e282",
+      "note": "Authoritative 148-item evaluation table with the original sentence-row counts retained in explicit provenance columns and the 1880 Bier occurrences reconciled to the workbook summary."
     },
     "data/processed/benchmark_metrics.csv": {
-      "sha256": "4be2352b082f76ffa2ab090c851e7d6fdece08690667b1bd002b5009ebf1929f",
-      "note": "Post-submission accounting checks regenerated from benchmark_manual_scores.csv."
+      "sha256": "32fa89da705b1425228b5664bd95620e36ffea3bda294ade1d38a33a6b0aabaf",
+      "note": "Post-submission accounting checks regenerated from the authoritative 148-item benchmark_manual_scores.csv."
     },
     "data/processed/human_benchmark_word_lists.csv": {
       "sha256": "a1bbfba704e2ccdd8b2b5fa8edb57dfd9602dcc4a75ca1004e8e3e55222b1b0e",
@@ -46,6 +82,18 @@
     "data/processed/human_benchmark_alignment_issues.csv": {
       "sha256": "b2b12a596781fa89b53d6e93a6961b1752811fd4d9e9682fe0b82c3cdb2c5b8c",
       "note": "The 15 sentence-category count/word-list disagreements retained for author adjudication."
+    },
+    "data/processed/human_benchmark_confirmed_corrections.csv": {
+      "sha256": "764a7cd85d6bce17cad51e05578eadf12ec28a68c6ce873b2f0a1608c569527e",
+      "note": "Author-confirmed reconciliation of sentence 1880_01 with authoritative summary cell F94, counting Bier in both Bierpanschprozesse and Bierexport."
+    },
+    "data/processed/human_benchmark_confirmed_totals.csv": {
+      "sha256": "8622f4cdb624e1af7c45f9b5e9300b328eb34a1d856be4d5a56075c84c8fdfd0",
+      "note": "Sentence-row subtotals compared with the authoritative workbook summary: 8 Anglicisms, 62 Gallicisms, 78 Latinisms, and 1 Arabic-origin occurrence."
+    },
+    "data/processed/human_benchmark_authoritative_by_decade.csv": {
+      "sha256": "7490977122bc50513b0734c82fc8933c78d5edcd9a1e9a276d6036a812b9e56f",
+      "note": "Direct export of Human Benchmark!B92:G108, the authoritative 17-decade summary."
     },
     "data/source/lemma_frequency_data.xlsx": {
       "sha256": "b303b968ef389e546d55048caa6d95d473f033024c21c4e39e1a0392ba0f774e"
@@ -84,14 +132,32 @@
     "human_benchmark": {
       "evaluated_sentences": 68,
       "tokens": 2050,
-      "reported_anglicism_occurrences": 8,
-      "reported_gallicism_occurrences": 62,
-      "reported_latinism_occurrences": 77,
-      "reported_arabic_occurrences": 1,
+      "sentence_row_anglicism_occurrences": 8,
+      "sentence_row_gallicism_occurrences": 62,
+      "sentence_row_latinism_occurrences": 77,
+      "sentence_row_arabic_occurrences": 1,
+      "authoritative_summary_anglicism_occurrences": 8,
+      "authoritative_summary_gallicism_occurrences": 62,
+      "authoritative_summary_latinism_occurrences": 78,
+      "authoritative_summary_arabic_occurrences": 1,
+      "authoritative_evaluated_occurrences": 148,
+      "authoritative_occurrences_including_arabic": 149,
       "explicitly_listed_items": 132,
       "positive_sentence_category_pairs_without_word_lists": 0,
       "count_word_list_disagreements": 15,
-      "note": "The actual Human benchmark word-list cells survive and are exported. Count/list disagreements remain unaltered and require author adjudication before a complete token-level alignment can be claimed."
+      "note": "The workbook's authoritative decade summary records 148 evaluated occurrences, while the sentence-row cells sum to 147. Both authors confirmed that counting Bier in both 1880 compound tokens reconciles the difference. Fifteen other count/list disagreements remain unaltered and require author adjudication before a complete token-level alignment can be claimed."
+    },
+    "harmonic_mean_calculation": {
+      "methods": 5,
+      "decades": 17,
+      "method_decade_rows": 85,
+      "aggregation": "macro-average over 17 decade-level Harmonic Mean values",
+      "zero_division_policy": 0,
+      "historical_gold_summary_anglicism": 8,
+      "historical_gold_summary_gallicism": 62,
+      "historical_gold_summary_latinism": 78,
+      "historical_gold_summary_arabic_origin": 1,
+      "note": "All five paper values reproduce at their displayed precision. The calculation formulas reference Tabelle3 method-outcome counts rather than the Gold Standard summary cells. The calculation workbook independently matches the authoritative 148-item master-workbook summary."
     }
   },
   "historical_gaps": {

@@ -11,16 +11,34 @@ from loanword_detection.benchmark import (
     extract_manual_scores,
     human_annotation_alignment_issues,
 )
+from loanword_detection.human_benchmark_corrections import (
+    apply_authoritative_reconciliation,
+    load_authoritative_reconciliation,
+)
+
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def main() -> None:
     parser = ArgumentParser()
     parser.add_argument("workbook", type=Path)
     parser.add_argument("--output-dir", type=Path, default=Path("results"))
+    parser.add_argument(
+        "--reconciliation",
+        type=Path,
+        default=ROOT / "data/processed/human_benchmark_confirmed_corrections.csv",
+    )
     args = parser.parse_args()
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    scores = extract_manual_scores(args.workbook, include_arabic=False)
+    sentence_row_scores = extract_manual_scores(args.workbook, include_arabic=False)
+    reconciliation = load_authoritative_reconciliation(args.reconciliation)
+    scores = apply_authoritative_reconciliation(
+        sentence_row_scores,
+        reconciliation,
+        include_arabic=False,
+    )
     metrics = evaluate_manual_scores(scores)
     word_lists = extract_human_word_lists(args.workbook)
     annotation_items = extract_human_annotation_items(args.workbook)

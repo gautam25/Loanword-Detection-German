@@ -17,6 +17,18 @@ from loanword_detection.benchmark import (
     extract_manual_scores,
     human_annotation_alignment_issues,
 )
+from loanword_detection.harmonic_mean import (
+    extract_harmonic_mean_by_decade,
+    extract_harmonic_mean_gold_summary,
+    reproduce_reported_harmonic_mean,
+    validate_harmonic_mean_workbook,
+)
+from loanword_detection.human_benchmark_corrections import (
+    apply_authoritative_reconciliation,
+    build_authoritative_totals,
+    extract_authoritative_summary,
+    load_authoritative_reconciliation,
+)
 from loanword_detection.paper_results import extract_reported_harmonic_mean
 from loanword_detection.report_validation import validate_report_workbook
 from loanword_detection.source_workbooks import (
@@ -33,6 +45,12 @@ ROOT = Path(__file__).resolve().parents[1]
 WORKBOOK = ROOT / "data/processed/dldh_master_analysis.xlsx"
 LEMMA_WORKBOOK = ROOT / "data/source/lemma_frequency_data.xlsx"
 CORRECTED_WORKBOOK = ROOT / "data/source/spelling_corrected_modernized_sentences.xlsx"
+HARMONIC_MEAN_WORKBOOK = ROOT / "data/source/harmonic_mean_calculations.xlsx"
+HUMAN_CORRECTIONS = ROOT / "data/processed/human_benchmark_confirmed_corrections.csv"
+HUMAN_CONFIRMED_TOTALS = ROOT / "data/processed/human_benchmark_confirmed_totals.csv"
+HUMAN_AUTHORITATIVE_BY_DECADE = (
+    ROOT / "data/processed/human_benchmark_authoritative_by_decade.csv"
+)
 NORMALIZED = ROOT / "data/processed/normalized_trends.csv"
 REQUIRED = [
     ".github/workflows/tests.yml",
@@ -45,23 +63,32 @@ REQUIRED = [
     "data/source_manifest.json",
     "data/source/lemma_frequency_data.xlsx",
     "data/source/spelling_corrected_modernized_sentences.xlsx",
+    "data/source/harmonic_mean_calculations.xlsx",
     "data/processed/dldh_master_analysis.xlsx",
     "data/processed/benchmark_manual_scores.csv",
     "data/processed/benchmark_metrics.csv",
     "data/processed/human_benchmark_word_lists.csv",
     "data/processed/human_benchmark_annotation_items.csv",
     "data/processed/human_benchmark_alignment_issues.csv",
+    "data/processed/human_benchmark_confirmed_corrections.csv",
+    "data/processed/human_benchmark_confirmed_totals.csv",
+    "data/processed/human_benchmark_authoritative_by_decade.csv",
     "data/processed/normalized_trends.csv",
     "data/processed/lemma_frequency_trends.csv",
     "data/processed/lemma_classification_issues.csv",
     "data/processed/figure4_relative_change.csv",
     "data/processed/reported_harmonic_mean.csv",
+    "data/processed/harmonic_mean_by_decade.csv",
+    "data/processed/harmonic_mean_gold_summary.csv",
+    "data/processed/harmonic_mean_reproduction.csv",
     "docs/reproducibility.md",
     "docs/human_benchmark.md",
     "docs/terminology.md",
     "prompts/sentence_level_three_categories.txt",
     "prompts/sentence_level_four_categories.txt",
+    "prompts/README.md",
     "prompts/gpt_5_5_large_batches.txt",
+    "prompts/gpt_5_5_large_batches_readable.md",
     "prompts/lemma_classification.txt",
     "notebooks/01_extract_sentences.ipynb",
     "notebooks/02_extract_lemmas.ipynb",
@@ -74,6 +101,9 @@ REQUIRED = [
     "paper/submitted/experiments.tex",
     "paper/submitted/appendix.tex",
     "paper/submitted/SOURCE_ARCHIVE_SHA256.txt",
+    "paper/CORRECTION.md",
+    "paper/revised/README.md",
+    "paper/revised/report_corrected_148.pdf",
 ]
 
 
@@ -116,9 +146,21 @@ def main() -> int:
 
     if WORKBOOK.exists():
         problems.extend(validate_report_workbook(WORKBOOK))
-        scores = extract_manual_scores(WORKBOOK, include_arabic=False)
+        sentence_row_scores = extract_manual_scores(WORKBOOK, include_arabic=False)
+        reconciliation = load_authoritative_reconciliation(HUMAN_CORRECTIONS)
+        scores = apply_authoritative_reconciliation(
+            sentence_row_scores,
+            reconciliation,
+            include_arabic=False,
+        )
         metrics = evaluate_manual_scores(scores)
         human_word_lists = extract_human_word_lists(WORKBOOK)
+        authoritative_summary = extract_authoritative_summary(WORKBOOK)
+        authoritative_totals = build_authoritative_totals(
+            human_word_lists,
+            authoritative_summary,
+            reconciliation,
+        )
         human_annotation_items = extract_human_annotation_items(WORKBOOK)
         human_alignment_issues = human_annotation_alignment_issues(WORKBOOK)
         trends = extract_normalized_trends(WORKBOOK)
@@ -140,6 +182,16 @@ def main() -> int:
                 human_alignment_issues,
                 "Human benchmark alignment issues",
             ),
+            (
+                HUMAN_AUTHORITATIVE_BY_DECADE,
+                authoritative_summary,
+                "authoritative Human benchmark decade summary",
+            ),
+            (
+                HUMAN_CONFIRMED_TOTALS,
+                authoritative_totals,
+                "authoritative Human benchmark totals",
+            ),
             (NORMALIZED, trends, "workbook trend table"),
         ):
             if path.exists() and (mismatch := _compare_csv(path, frame, label)):
@@ -151,9 +203,22 @@ def main() -> int:
             )
         warnings.append(
             "The Human benchmark word lists are preserved and exported, but 15 "
-            "sentence-category count/word-list pairs require author adjudication; "
+            "other sentence-category count/word-list pairs require author adjudication; "
             "see human_benchmark_alignment_issues.csv."
         )
+        authoritative = authoritative_totals.set_index("category")[
+            "authoritative_total"
+        ]
+        if int(authoritative.drop("Arabic").sum()) != 148:
+            problems.append(
+                "Authoritative Human benchmark does not contain 148 "
+                "Anglicism/Gallicism/Latinism occurrences."
+            )
+        if int(authoritative.sum()) != 149:
+            problems.append(
+                "Authoritative Human benchmark does not contain 149 occurrences "
+                "including Arabic."
+            )
 
     paper_results_source = ROOT / "paper/submitted/experiments.tex"
     paper_results_csv = ROOT / "data/processed/reported_harmonic_mean.csv"
@@ -165,6 +230,43 @@ def main() -> int:
             "reported Harmonic Mean table",
         ):
             problems.append(mismatch)
+
+        if HARMONIC_MEAN_WORKBOOK.exists():
+            problems.extend(validate_harmonic_mean_workbook(HARMONIC_MEAN_WORKBOOK))
+            harmonic_by_decade = extract_harmonic_mean_by_decade(
+                HARMONIC_MEAN_WORKBOOK
+            )
+            harmonic_gold = extract_harmonic_mean_gold_summary(
+                HARMONIC_MEAN_WORKBOOK
+            )
+            harmonic_reproduction = reproduce_reported_harmonic_mean(
+                harmonic_by_decade,
+                reported,
+            )
+            for path, frame, label in (
+                (
+                    ROOT / "data/processed/harmonic_mean_by_decade.csv",
+                    harmonic_by_decade,
+                    "Harmonic Mean decade calculations",
+                ),
+                (
+                    ROOT / "data/processed/harmonic_mean_gold_summary.csv",
+                    harmonic_gold,
+                    "historical Gold Standard summary",
+                ),
+                (
+                    ROOT / "data/processed/harmonic_mean_reproduction.csv",
+                    harmonic_reproduction,
+                    "Harmonic Mean reproduction",
+                ),
+            ):
+                if path.exists() and (mismatch := _compare_csv(path, frame, label)):
+                    problems.append(mismatch)
+            if not harmonic_reproduction["reproduces_paper_value"].all():
+                problems.append(
+                    "Historical calculation workbook does not reproduce every "
+                    "reported Harmonic Mean value."
+                )
 
     if LEMMA_WORKBOOK.exists() and NORMALIZED.exists():
         frames = [

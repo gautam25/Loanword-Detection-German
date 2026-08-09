@@ -8,12 +8,14 @@ import re
 from openpyxl import load_workbook
 
 from .benchmark import extract_manual_scores
+from .human_benchmark_corrections import extract_authoritative_summary
 
 EXPECTED_DECADES = tuple(range(1860, 2030, 10))
 EXPECTED_SENTENCES = 12_444
 EXPECTED_TOKENS = 369_467
 EXPECTED_BENCHMARK_SENTENCES = 68
-EXPECTED_BENCHMARK_GOLD = 147
+EXPECTED_BENCHMARK_SENTENCE_ROW_TOTAL = 147
+EXPECTED_BENCHMARK_AUTHORITATIVE_TOTAL = 148
 CELL_REF = re.compile(r"(?<![A-Z0-9_])\$?([A-Z]{1,3})\$?([0-9]+)")
 
 
@@ -75,9 +77,18 @@ def validate_report_workbook(path: str | Path) -> list[str]:
             f"Benchmark has {len(scores)} sentences; expected {EXPECTED_BENCHMARK_SENTENCES}"
         )
     gold = int(scores["gold_total_evaluated"].sum())
-    if gold != EXPECTED_BENCHMARK_GOLD:
+    if gold != EXPECTED_BENCHMARK_SENTENCE_ROW_TOTAL:
         problems.append(
-            f"Human benchmark has {gold} evaluated occurrences; "
-            f"expected {EXPECTED_BENCHMARK_GOLD}"
+            f"Human benchmark sentence rows have {gold} evaluated occurrences; "
+            f"expected {EXPECTED_BENCHMARK_SENTENCE_ROW_TOTAL}"
+        )
+    summary = extract_authoritative_summary(path)
+    authoritative = int(
+        summary[["anglicism", "gallicism", "latinism"]].sum().sum()
+    )
+    if authoritative != EXPECTED_BENCHMARK_AUTHORITATIVE_TOTAL:
+        problems.append(
+            f"Human benchmark summary has {authoritative} evaluated occurrences; "
+            f"expected {EXPECTED_BENCHMARK_AUTHORITATIVE_TOTAL}"
         )
     return problems

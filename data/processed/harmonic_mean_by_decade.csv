@@ -1,0 +1,86 @@
+﻿method_id,method,year,exact_match,missing,false_positive,category_error,exact_match_precision,exact_match_recall,harmonic_mean
+gpt_5_5_single,GPT-5.5 Classification with Small Batches,1860,7,0,2,0,0.7777777777777778,1.0,0.8750000000000001
+lemma_frequency,Lemma-frequency language-model pipeline,1860,7,0,0,0,1.0,1.0,1.0
+gpt_5_5_batch_50,GPT-5.5 Classification with Large Batches,1860,7,0,0,0,1.0,1.0,1.0
+gpt_5_4_mini_single,GPT-5.4 mini Classification with Small Batches,1860,2,4,2,1,0.4,0.2857142857142857,0.3333333333333333
+dictionary_exact,Kaikki dictionary pipeline,1860,3,4,0,0,1.0,0.42857142857142855,0.6
+gpt_5_5_single,GPT-5.5 Classification with Small Batches,1870,4,0,2,0,0.6666666666666666,1.0,0.8
+lemma_frequency,Lemma-frequency language-model pipeline,1870,2,1,0,0,1.0,0.6666666666666666,0.8
+gpt_5_5_batch_50,GPT-5.5 Classification with Large Batches,1870,4,0,0,0,1.0,1.0,1.0
+gpt_5_4_mini_single,GPT-5.4 mini Classification with Small Batches,1870,1,3,3,0,0.25,0.25,0.25
+dictionary_exact,Kaikki dictionary pipeline,1870,0,4,0,0,0.0,0.0,0.0
+gpt_5_5_single,GPT-5.5 Classification with Small Batches,1880,5,0,0,2,0.7142857142857143,0.7142857142857143,0.7142857142857143
+lemma_frequency,Lemma-frequency language-model pipeline,1880,4,3,0,0,1.0,0.5714285714285714,0.7272727272727273
+gpt_5_5_batch_50,GPT-5.5 Classification with Large Batches,1880,2,3,0,2,0.5,0.2857142857142857,0.36363636363636365
+gpt_5_4_mini_single,GPT-5.4 mini Classification with Small Batches,1880,1,6,2,2,0.2,0.1111111111111111,0.14285714285714285
+dictionary_exact,Kaikki dictionary pipeline,1880,0,9,0,0,0.0,0.0,0.0
+gpt_5_5_single,GPT-5.5 Classification with Small Batches,1890,5,0,2,0,0.7142857142857143,1.0,0.8333333333333333
+lemma_frequency,Lemma-frequency language-model pipeline,1890,3,2,0,0,1.0,0.6,0.7499999999999999
+gpt_5_5_batch_50,GPT-5.5 Classification with Large Batches,1890,5,0,0,0,1.0,1.0,1.0
+gpt_5_4_mini_single,GPT-5.4 mini Classification with Small Batches,1890,2,2,7,1,0.2,0.4,0.26666666666666666
+dictionary_exact,Kaikki dictionary pipeline,1890,2,3,1,0,0.6666666666666666,0.4,0.5
+gpt_5_5_single,GPT-5.5 Classification with Small Batches,1900,4,1,1,0,0.8,0.8,0.8000000000000002
+lemma_frequency,Lemma-frequency language-model pipeline,1900,3,2,0,0,1.0,0.6,0.7499999999999999
+gpt_5_5_batch_50,GPT-5.5 Classification with Large Batches,1900,2,2,0,0,1.0,0.5,0.6666666666666666
+gpt_5_4_mini_single,GPT-5.4 mini Classification with Small Batches,1900,2,3,2,0,0.5,0.4,0.4444444444444445
+dictionary_exact,Kaikki dictionary pipeline,1900,0,5,0,0,0.0,0.0,0.0
+gpt_5_5_single,GPT-5.5 Classification with Small Batches,1910,3,0,1,2,0.5,0.6,0.5454545454545454
+lemma_frequency,Lemma-frequency language-model pipeline,1910,3,1,0,2,0.6,0.5,0.5454545454545454
+gpt_5_5_batch_50,GPT-5.5 Classification with Large Batches,1910,5,0,0,0,1.0,1.0,1.0
+gpt_5_4_mini_single,GPT-5.4 mini Classification with Small Batches,1910,1,3,2,1,0.25,0.2,0.22222222222222224
+dictionary_exact,Kaikki dictionary pipeline,1910,1,4,1,0,0.5,0.2,0.28571428571428575
+gpt_5_5_single,GPT-5.5 Classification with Small Batches,1920,6,2,1,0,0.8571428571428571,0.75,0.7999999999999999
+lemma_frequency,Lemma-frequency language-model pipeline,1920,6,1,0,2,0.75,0.6666666666666666,0.7058823529411765
+gpt_5_5_batch_50,GPT-5.5 Classification with Large Batches,1920,3,5,0,0,1.0,0.375,0.5454545454545454
+gpt_5_4_mini_single,GPT-5.4 mini Classification with Small Batches,1920,0,7,0,0,0.0,0.0,0.0
+dictionary_exact,Kaikki dictionary pipeline,1920,0,7,0,0,0.0,0.0,0.0
+gpt_5_5_single,GPT-5.5 Classification with Small Batches,1930,6,4,0,2,0.75,0.5,0.6
+lemma_frequency,Lemma-frequency language-model pipeline,1930,5,6,0,2,0.7142857142857143,0.38461538461538464,0.5
+gpt_5_5_batch_50,GPT-5.5 Classification with Large Batches,1930,3,8,0,1,0.75,0.25,0.375
+gpt_5_4_mini_single,GPT-5.4 mini Classification with Small Batches,1930,1,10,0,1,0.5,0.08333333333333333,0.14285714285714285
+dictionary_exact,Kaikki dictionary pipeline,1930,1,12,0,0,1.0,0.07692307692307693,0.14285714285714288
+gpt_5_5_single,GPT-5.5 Classification with Small Batches,1940,4,1,2,0,0.6666666666666666,0.8,0.7272727272727272
+lemma_frequency,Lemma-frequency language-model pipeline,1940,2,3,0,0,1.0,0.4,0.5714285714285715
+gpt_5_5_batch_50,GPT-5.5 Classification with Large Batches,1940,2,3,0,0,1.0,0.4,0.5714285714285715
+gpt_5_4_mini_single,GPT-5.4 mini Classification with Small Batches,1940,0,5,2,0,0.0,0.0,0.0
+dictionary_exact,Kaikki dictionary pipeline,1940,0,5,0,0,0.0,0.0,0.0
+gpt_5_5_single,GPT-5.5 Classification with Small Batches,1950,4,2,1,0,0.8,0.6666666666666666,0.7272727272727272
+lemma_frequency,Lemma-frequency language-model pipeline,1950,5,2,0,0,1.0,0.7142857142857143,0.8333333333333333
+gpt_5_5_batch_50,GPT-5.5 Classification with Large Batches,1950,4,2,0,0,1.0,0.6666666666666666,0.8
+gpt_5_4_mini_single,GPT-5.4 mini Classification with Small Batches,1950,0,5,5,2,0.0,0.0,0.0
+dictionary_exact,Kaikki dictionary pipeline,1950,1,5,0,0,1.0,0.16666666666666666,0.2857142857142857
+gpt_5_5_single,GPT-5.5 Classification with Small Batches,1960,9,0,2,1,0.75,0.9,0.8181818181818182
+lemma_frequency,Lemma-frequency language-model pipeline,1960,6,5,0,0,1.0,0.5454545454545454,0.7058823529411764
+gpt_5_5_batch_50,GPT-5.5 Classification with Large Batches,1960,7,3,0,0,1.0,0.7,0.8235294117647058
+gpt_5_4_mini_single,GPT-5.4 mini Classification with Small Batches,1960,0,8,0,0,0.0,0.0,0.0
+dictionary_exact,Kaikki dictionary pipeline,1960,2,8,0,0,1.0,0.2,0.33333333333333337
+gpt_5_5_single,GPT-5.5 Classification with Small Batches,1970,9,0,1,0,0.9,1.0,0.9473684210526316
+lemma_frequency,Lemma-frequency language-model pipeline,1970,5,2,0,2,0.7142857142857143,0.5555555555555556,0.6250000000000001
+gpt_5_5_batch_50,GPT-5.5 Classification with Large Batches,1970,5,4,0,0,1.0,0.5555555555555556,0.7142857142857143
+gpt_5_4_mini_single,GPT-5.4 mini Classification with Small Batches,1970,1,7,3,1,0.2,0.1111111111111111,0.14285714285714285
+dictionary_exact,Kaikki dictionary pipeline,1970,0,9,0,0,0.0,0.0,0.0
+gpt_5_5_single,GPT-5.5 Classification with Small Batches,1980,9,0,0,0,1.0,1.0,1.0
+lemma_frequency,Lemma-frequency language-model pipeline,1980,4,6,0,1,0.8,0.36363636363636365,0.5000000000000001
+gpt_5_5_batch_50,GPT-5.5 Classification with Large Batches,1980,4,4,1,1,0.6666666666666666,0.4444444444444444,0.5333333333333333
+gpt_5_4_mini_single,GPT-5.4 mini Classification with Small Batches,1980,0,7,1,1,0.0,0.0,0.0
+dictionary_exact,Kaikki dictionary pipeline,1980,1,8,0,0,1.0,0.1111111111111111,0.19999999999999998
+gpt_5_5_single,GPT-5.5 Classification with Small Batches,1990,6,0,1,1,0.75,0.8571428571428571,0.7999999999999999
+lemma_frequency,Lemma-frequency language-model pipeline,1990,5,1,0,1,0.8333333333333334,0.7142857142857143,0.7692307692307692
+gpt_5_5_batch_50,GPT-5.5 Classification with Large Batches,1990,4,0,1,3,0.5,0.5714285714285714,0.5333333333333333
+gpt_5_4_mini_single,GPT-5.4 mini Classification with Small Batches,1990,2,6,0,0,1.0,0.25,0.4
+dictionary_exact,Kaikki dictionary pipeline,1990,0,7,0,0,0.0,0.0,0.0
+gpt_5_5_single,GPT-5.5 Classification with Small Batches,2000,14,2,5,0,0.7368421052631579,0.875,0.7999999999999999
+lemma_frequency,Lemma-frequency language-model pipeline,2000,12,4,0,0,1.0,0.75,0.8571428571428571
+gpt_5_5_batch_50,GPT-5.5 Classification with Large Batches,2000,10,6,0,0,1.0,0.625,0.7692307692307693
+gpt_5_4_mini_single,GPT-5.4 mini Classification with Small Batches,2000,4,11,1,1,0.6666666666666666,0.25,0.36363636363636365
+dictionary_exact,Kaikki dictionary pipeline,2000,3,13,0,0,1.0,0.1875,0.3157894736842105
+gpt_5_5_single,GPT-5.5 Classification with Small Batches,2010,8,1,2,1,0.7272727272727273,0.8,0.761904761904762
+lemma_frequency,Lemma-frequency language-model pipeline,2010,5,6,0,0,1.0,0.45454545454545453,0.625
+gpt_5_5_batch_50,GPT-5.5 Classification with Large Batches,2010,5,3,1,2,0.625,0.5,0.5555555555555556
+gpt_5_4_mini_single,GPT-5.4 mini Classification with Small Batches,2010,2,8,3,1,0.3333333333333333,0.18181818181818182,0.23529411764705885
+dictionary_exact,Kaikki dictionary pipeline,2010,1,9,1,0,0.5,0.1,0.16666666666666669
+gpt_5_5_single,GPT-5.5 Classification with Small Batches,2020,12,0,1,0,0.9230769230769231,1.0,0.9600000000000001
+lemma_frequency,Lemma-frequency language-model pipeline,2020,9,3,0,0,1.0,0.75,0.8571428571428571
+gpt_5_5_batch_50,GPT-5.5 Classification with Large Batches,2020,5,1,0,6,0.45454545454545453,0.4166666666666667,0.43478260869565216
+gpt_5_4_mini_single,GPT-5.4 mini Classification with Small Batches,2020,1,8,1,2,0.25,0.09090909090909091,0.13333333333333333
+dictionary_exact,Kaikki dictionary pipeline,2020,0,12,0,0,0.0,0.0,0.0

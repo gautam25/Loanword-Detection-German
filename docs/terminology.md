@@ -33,9 +33,11 @@ Harmonic Mean = 2 * (EM Precision * EM Recall) / (EM Precision + EM Recall)
 
 Here, EM is Exact Match, CE is Category Error, M is Missing, and FP is False Positive.
 
+The historical calculation workbook uses the label `Exact Match normalized` for the same quantity called `Harmonic Mean` in the submitted paper. It is a historical alias, not a separate evaluation measure. Repository prose uses `Harmonic Mean`.
+
 ## Loanword terms
 
-The four categories are Anglicisms, Gallicisms, Latinisms, and Arabic-origin borrowings. Classification follows the immediate donor language rather than the deepest etymological origin. The analysis is conducted at token level, repeated occurrences are counted separately, compounds are treated as single lexical units when they contain a clearly borrowed component, and uncertain cases are recorded separately.
+The four categories are Anglicisms, Gallicisms, Latinisms, and Arabic-origin borrowings. Classification follows the immediate donor language rather than the deepest etymological origin. The analysis is conducted at token level, repeated occurrences are counted separately, compounds are treated as single lexical units when they contain a clearly borrowed component, and uncertain cases are recorded separately. A borrowed component is counted once per compound token; the same component in two distinct compound tokens contributes two occurrences. This is the author-confirmed rule used for `Bier` in `Bierpanschprozesse` and `Bierexport` in Human benchmark sentence `1880_01`.
 
 The paper uses `lemma--part-of-speech (POS) unit` on first mention and `lemma--POS unit` thereafter. In rendered repository prose these appear as “lemma–part-of-speech (POS) unit” and “lemma–POS unit.”
 

@@ -1,0 +1,6 @@
+﻿method_id,method,computed_harmonic_mean_percent,paper_harmonic_mean_percent,paper_decimal_places,rounded_computed_percent,reproduces_paper_value,aggregation,zero_division_policy
+gpt_5_5_single,GPT-5.5 Classification with Small Batches,79.47102381622506,79.47,2,79.47,True,macro-average over 17 decades,0
+lemma_frequency,Lemma-frequency language-model pipeline,71.31041392287068,71.31,2,71.31,True,macro-average over 17 decades,0
+gpt_5_5_batch_50,GPT-5.5 Classification with Large Batches,68.74256984344241,69.0,0,69.0,True,macro-average over 17 decades,0
+gpt_5_4_mini_single,GPT-5.4 mini Classification with Small Batches,18.102952410910888,18.1,2,18.1,True,macro-average over 17 decades,0
+dictionary_exact,Kaikki dictionary pipeline,16.64750110570544,17.0,0,17.0,True,macro-average over 17 decades,0
