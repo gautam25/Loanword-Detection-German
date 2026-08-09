@@ -36,7 +36,13 @@ Record the consulted source for every lemma-level decision:
 
 Where possible, record the entry URL and consultation date in the annotation table.
 
-## Agreement procedure
+## Historical Human benchmark record
+
+The original Human benchmark category counts and annotated word-list cells are preserved in the master workbook and exported in `data/processed/human_benchmark_word_lists.csv`. The normalized item transcription is in `human_benchmark_annotation_items.csv`.
+
+Fifteen sentence-category pairs have different reported counts and word-list lengths. They are listed in `human_benchmark_alignment_issues.csv` and must not be silently expanded into token occurrences. See `docs/human_benchmark.md`.
+
+## Recommended future agreement procedure
 
 1. Two annotators independently label a shared subset.
 2. Agreement is calculated before discussion.

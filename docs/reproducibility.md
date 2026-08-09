@@ -8,7 +8,8 @@ The repository separates source-preserving report reproduction from quality-cont
 - 12,444 spelling-corrected sentences: 750 per standard decade and all 444 available sentences from the 1940s.
 - 369,467 tokens using the master workbook's stored word counts.
 - 121,609 content-word occurrences, 19,801 distinct lemma strings, and 20,089 distinct lemma–POS units reported in the paper; the source workbook represents these units with 50,489 decade-specific frequency rows.
-- 68 Human benchmark sentences, 2,050 tokens, and 147 evaluated English-, French-, or Latin-derived loanword occurrences.
+- 68 Human benchmark sentences, 2,050 tokens, and 147 evaluated Anglicism, Gallicism, or Latinism occurrences.
+- The Human benchmark's original category-specific word-list cells, released at sentence and normalized item level with workbook-cell provenance.
 - The submitted paper's five reported Harmonic Mean values, extracted directly from `paper/submitted/experiments.tex`.
 - Sentence-level benchmark score tables for the four methods stored in the master workbook.
 - The relative-change series for GPT-5.5 Classification with Large Batches and the Lemma-frequency language-model pipeline, regenerated directly from the two source workbooks.
@@ -17,6 +18,16 @@ The repository separates source-preserving report reproduction from quality-cont
 - The exact historical prompt used for GPT-5.5 Classification with Large Batches, with its SHA-256 recorded in `data/source_manifest.json`.
 
 Run `python scripts/validate_repository.py` to check these invariants, source checksums, formulas, notebooks, and committed CSV regeneration.
+
+## Human benchmark annotation availability
+
+The Human benchmark is not limited to binary sentence labels. Its actual annotated words survive in `data/processed/dldh_master_analysis.xlsx`, sheet `Human Benchmark`, and are exported in:
+
+- `human_benchmark_word_lists.csv`: all 68 evaluated sentences with reported counts and original word-list cells;
+- `human_benchmark_annotation_items.csv`: 132 lexical items transcribed from those cells, with source-cell provenance;
+- `human_benchmark_alignment_issues.csv`: 15 sentence-category count/word-list disagreements requiring author adjudication.
+
+The historical counts total 8 Anglicisms, 62 Gallicisms, 77 Latinisms, and 1 Arabic occurrence. The word-list cells explicitly contain 6 Anglicism, 54 Gallicism, 71 Latinism, and 1 Arabic items. Every positive sentence-category pair has a nonempty word list. The unequal totals show that some lists cannot be treated as one-row-per-token alignments without inspecting the sentences. The repository therefore preserves the source annotations and flags the unresolved cases rather than fabricating token occurrences. See `docs/human_benchmark.md`.
 
 ## Corrected-sentence source
 
@@ -49,7 +60,7 @@ New corpus downloads are pinned to syntaxchange commit `bed1b960bd714fec5d6a7274
 - historical Kaikki retrieval date and dump checksum;
 - historical `de_core_news_lg` package version;
 - raw model request/response logs and request identifiers;
-- token-level adjudicated benchmark alignments.
+- finalized token-level Human benchmark alignments for the 15 flagged count/word-list disagreements.
 
 The submitted LaTeX source is now preserved in `paper/submitted/`; this previously missing item is resolved. The archive checksum is recorded in `paper/submitted/SOURCE_ARCHIVE_SHA256.txt`.
 

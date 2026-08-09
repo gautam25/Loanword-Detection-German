@@ -10,7 +10,13 @@ import sys
 import pandas as pd
 from pandas.testing import assert_frame_equal
 
-from loanword_detection.benchmark import extract_manual_scores, evaluate_manual_scores
+from loanword_detection.benchmark import (
+    evaluate_manual_scores,
+    extract_human_annotation_items,
+    extract_human_word_lists,
+    extract_manual_scores,
+    human_annotation_alignment_issues,
+)
 from loanword_detection.paper_results import extract_reported_harmonic_mean
 from loanword_detection.report_validation import validate_report_workbook
 from loanword_detection.source_workbooks import (
@@ -42,12 +48,16 @@ REQUIRED = [
     "data/processed/dldh_master_analysis.xlsx",
     "data/processed/benchmark_manual_scores.csv",
     "data/processed/benchmark_metrics.csv",
+    "data/processed/human_benchmark_word_lists.csv",
+    "data/processed/human_benchmark_annotation_items.csv",
+    "data/processed/human_benchmark_alignment_issues.csv",
     "data/processed/normalized_trends.csv",
     "data/processed/lemma_frequency_trends.csv",
     "data/processed/lemma_classification_issues.csv",
     "data/processed/figure4_relative_change.csv",
     "data/processed/reported_harmonic_mean.csv",
     "docs/reproducibility.md",
+    "docs/human_benchmark.md",
     "docs/terminology.md",
     "prompts/sentence_level_three_categories.txt",
     "prompts/sentence_level_four_categories.txt",
@@ -69,6 +79,8 @@ REQUIRED = [
 
 def _compare_csv(expected_path: Path, actual: pd.DataFrame, label: str) -> str | None:
     expected = pd.read_csv(expected_path)
+    expected = expected.where(pd.notna(expected), float("nan"))
+    actual = actual.where(pd.notna(actual), float("nan"))
     try:
         assert_frame_equal(
             expected.reset_index(drop=True),
@@ -106,14 +118,42 @@ def main() -> int:
         problems.extend(validate_report_workbook(WORKBOOK))
         scores = extract_manual_scores(WORKBOOK, include_arabic=False)
         metrics = evaluate_manual_scores(scores)
+        human_word_lists = extract_human_word_lists(WORKBOOK)
+        human_annotation_items = extract_human_annotation_items(WORKBOOK)
+        human_alignment_issues = human_annotation_alignment_issues(WORKBOOK)
         trends = extract_normalized_trends(WORKBOOK)
         for path, frame, label in (
             (ROOT / "data/processed/benchmark_manual_scores.csv", scores, "benchmark scores"),
             (ROOT / "data/processed/benchmark_metrics.csv", metrics, "benchmark metrics"),
+            (
+                ROOT / "data/processed/human_benchmark_word_lists.csv",
+                human_word_lists,
+                "Human benchmark word lists",
+            ),
+            (
+                ROOT / "data/processed/human_benchmark_annotation_items.csv",
+                human_annotation_items,
+                "Human benchmark annotation items",
+            ),
+            (
+                ROOT / "data/processed/human_benchmark_alignment_issues.csv",
+                human_alignment_issues,
+                "Human benchmark alignment issues",
+            ),
             (NORMALIZED, trends, "workbook trend table"),
         ):
             if path.exists() and (mismatch := _compare_csv(path, frame, label)):
                 problems.append(mismatch)
+        if len(human_alignment_issues) != 15:
+            problems.append(
+                "Expected 15 Human benchmark count/word-list disagreements, "
+                f"found {len(human_alignment_issues)}"
+            )
+        warnings.append(
+            "The Human benchmark word lists are preserved and exported, but 15 "
+            "sentence-category count/word-list pairs require author adjudication; "
+            "see human_benchmark_alignment_issues.csv."
+        )
 
     paper_results_source = ROOT / "paper/submitted/experiments.tex"
     paper_results_csv = ROOT / "data/processed/reported_harmonic_mean.csv"

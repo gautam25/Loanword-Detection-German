@@ -8,7 +8,8 @@ Repository: https://github.com/gautam25/Loanword-Detection-German
 
 - 17 decades, 12,444 spelling-corrected sentences, and 369,467 stored tokens;
 - 121,609 content-word occurrences, 19,801 distinct lemma strings, and 20,089 distinct lemma–POS units reported in the paper;
-- a Human benchmark containing 68 sentences, 2,050 tokens, and 147 evaluated English-, French-, or Latin-derived loanword occurrences;
+- a Human benchmark containing 68 sentences, 2,050 tokens, and 147 evaluated Anglicism, Gallicism, or Latinism occurrences;
+- the Human benchmark's actual category-specific word lists, with sentence-, item-, and workbook-cell provenance exports;
 - the five reported Harmonic Mean values extracted directly from the submitted paper source;
 - the relative-change comparison regenerated from the master and Lemma-frequency language-model pipeline workbooks;
 - the submitted LaTeX source and figure assets;
@@ -16,6 +17,8 @@ Repository: https://github.com/gautam25/Loanword-Detection-German
 - pinned corpus URLs, per-file SHA-256 checks, dependency lock, tests, and CI.
 
 The source audit identified 208 blank or misaligned lemma-classification rows and 343 lemma–POS units with inconsistent classes across decades. The source workbook is unchanged, all affected rows are listed in `data/processed/lemma_classification_issues.csv`, and both the paper-reproduction series and an aligned-only sensitivity series are provided. See [docs/reproducibility.md](docs/reproducibility.md).
+
+The Human benchmark word lists are preserved in the master workbook and exported in `data/processed/human_benchmark_word_lists.csv` and `data/processed/human_benchmark_annotation_items.csv`. Fifteen count/word-list disagreements are isolated in `data/processed/human_benchmark_alignment_issues.csv` for author adjudication; no missing token occurrence is inferred. See [docs/human_benchmark.md](docs/human_benchmark.md).
 
 ## Install and validate
 
@@ -64,7 +67,7 @@ python scripts/extract_trends.py \
 python scripts/build_source_outputs.py
 ```
 
-`extract_paper_results.py` extracts the five reported Harmonic Mean values from `paper/submitted/experiments.tex`. The last command regenerates `lemma_frequency_trends.csv`, `lemma_classification_issues.csv`, and the 102-row relative-change table.
+`build_benchmark.py` also regenerates the source-preserving Human benchmark word-list, annotation-item, and alignment-issue CSV files. `extract_paper_results.py` extracts the five reported Harmonic Mean values from `paper/submitted/experiments.tex`. The last command regenerates `lemma_frequency_trends.csv`, `lemma_classification_issues.csv`, and the 102-row relative-change table.
 
 ## Pipeline
 

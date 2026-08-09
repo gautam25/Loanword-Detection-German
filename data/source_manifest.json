@@ -27,6 +27,26 @@
       "sha256": "70af3cc0ae23b6bc68692d0449cd42a6269f2062d746a433fb17a92dbd1b506b",
       "note": "Extracted directly from the Harmonic Mean table in paper/submitted/experiments.tex."
     },
+    "data/processed/benchmark_manual_scores.csv": {
+      "sha256": "3560d851e12906efbec99847107018bf92bd54f4c7ce1b2b04ea8b8b502c343b",
+      "note": "Regenerated evaluation table with the original Human benchmark word-list cells included alongside the historical counts and method-comparison outcomes."
+    },
+    "data/processed/benchmark_metrics.csv": {
+      "sha256": "4be2352b082f76ffa2ab090c851e7d6fdece08690667b1bd002b5009ebf1929f",
+      "note": "Post-submission accounting checks regenerated from benchmark_manual_scores.csv."
+    },
+    "data/processed/human_benchmark_word_lists.csv": {
+      "sha256": "a1bbfba704e2ccdd8b2b5fa8edb57dfd9602dcc4a75ca1004e8e3e55222b1b0e",
+      "note": "Source-preserving export of the 68 evaluated Human benchmark sentences, category counts, annotated word-list cells, notes, and workbook rows."
+    },
+    "data/processed/human_benchmark_annotation_items.csv": {
+      "sha256": "42b61079b6b97956f202bff9a0428c95478a322f17184208eb058c7925f41fab",
+      "note": "Normalized transcription of 132 lexical items explicitly recorded in the Human benchmark word-list cells; no missing token occurrences were inferred."
+    },
+    "data/processed/human_benchmark_alignment_issues.csv": {
+      "sha256": "b2b12a596781fa89b53d6e93a6961b1752811fd4d9e9682fe0b82c3cdb2c5b8c",
+      "note": "The 15 sentence-category count/word-list disagreements retained for author adjudication."
+    },
     "data/source/lemma_frequency_data.xlsx": {
       "sha256": "b303b968ef389e546d55048caa6d95d473f033024c21c4e39e1a0392ba0f774e"
     },
@@ -60,6 +80,18 @@
     "spelling_corrected_modernized_sentences.xlsx": {
       "sentences": 12444,
       "note": "After normalizing Excel quote escaping, every row matches the corresponding corrected-sentence column in the master workbook."
+    },
+    "human_benchmark": {
+      "evaluated_sentences": 68,
+      "tokens": 2050,
+      "reported_anglicism_occurrences": 8,
+      "reported_gallicism_occurrences": 62,
+      "reported_latinism_occurrences": 77,
+      "reported_arabic_occurrences": 1,
+      "explicitly_listed_items": 132,
+      "positive_sentence_category_pairs_without_word_lists": 0,
+      "count_word_list_disagreements": 15,
+      "note": "The actual Human benchmark word-list cells survive and are exported. Count/list disagreements remain unaltered and require author adjudication before a complete token-level alignment can be claimed."
     }
   },
   "historical_gaps": {
@@ -81,7 +113,7 @@
     },
     "token_level_human_benchmark_alignment": {
       "status": "missing",
-      "note": "The Human benchmark stores sentence-level outcome counts rather than a token-level adjudicated alignment."
+      "note": "The Human benchmark word lists are preserved and exported, but 15 sentence-category count/word-list disagreements still require author adjudication before a complete token-level alignment can be claimed."
     }
   }
 }
